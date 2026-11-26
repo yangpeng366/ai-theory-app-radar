@@ -1,5 +1,5 @@
 {
-  "card_count": 9,
+  "card_count": 10,
   "cards": [
     {
       "bytes": 6785,
@@ -280,6 +280,30 @@
       ],
       "title": "第六轮（2026-11-11）：import 闭包取完，C11 由 PART 转 PASS",
       "topic": "sixth"
+    },
+    {
+      "bytes": 11636,
+      "date": "2026-11-27",
+      "docs": [],
+      "families": [],
+      "id": "2026-11-27-seventh-pass",
+      "labels": {
+        "仓库": "[yangpeng366/ai-theory-app-radar](https://github.com/yangpeng366/ai-theory-app-radar)（公开仓，`main`）",
+        "工作副本": "`E:\\gitAll\\ai-theory-app-radar`，HEAD `18059a0`，与 `origin/main` 一致",
+        "日期": "2026-11-27",
+        "触发": "F 盘掉盘（原副本在 `F:\\github\\`），副本迁至 E 盘后补跑一轮；外部检索走元宝（深度思考档）两轮 + 独立取件核验",
+        "飞书行": "`recvwuSTYb28w0`（AI理论→密码/物理/材料/网络应用雷达）"
+      },
+      "path": "radar/2026-11-27-seventh-pass.md",
+      "related_cards": [],
+      "repro": [],
+      "sha256": "d4db24454c5652aaac154658b697d851647a7152c1029accb428b94fcf923285",
+      "slug": "pass",
+      "tags": [
+        "round-log"
+      ],
+      "title": "第七轮（2026-11-27）：黎曼猜想声明进入「机器已认证 / 数学界未认可」双轨态",
+      "topic": "seventh"
     }
   ],
   "schema": "ai-theory-app-radar/radar-index",
