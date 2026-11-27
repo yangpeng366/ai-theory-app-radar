@@ -282,9 +282,11 @@
       "topic": "sixth"
     },
     {
-      "bytes": 11636,
+      "bytes": 16261,
       "date": "2026-11-27",
-      "docs": [],
+      "docs": [
+        "progress/README.md"
+      ],
       "families": [],
       "id": "2026-11-27-seventh-pass",
       "labels": {
@@ -297,7 +299,7 @@
       "path": "radar/2026-11-27-seventh-pass.md",
       "related_cards": [],
       "repro": [],
-      "sha256": "d4db24454c5652aaac154658b697d851647a7152c1029accb428b94fcf923285",
+      "sha256": "ddbc60328addbc73fa699362ace407fbb2ebe04ad116c786b2d8becd7e2901ce",
       "slug": "pass",
       "tags": [
         "round-log"
