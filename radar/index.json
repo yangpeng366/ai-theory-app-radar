@@ -1,5 +1,5 @@
 {
-  "card_count": 10,
+  "card_count": 11,
   "cards": [
     {
       "bytes": 6785,
@@ -280,6 +280,39 @@
       ],
       "title": "第六轮（2026-11-11）：import 闭包取完，C11 由 PART 转 PASS",
       "topic": "sixth"
+    },
+    {
+      "bytes": 4888,
+      "date": "2026-11-27",
+      "docs": [
+        "docs/verdict-template.md"
+      ],
+      "families": [
+        378
+      ],
+      "id": "2026-11-27-eth-constants-2611-00517",
+      "labels": {
+        "上游": "[arXiv:2611.00517v1](https://arxiv.org/abs/2611.00517v1)（F. Dias, Y. Lima；2026-10-31；cs.CC；CC BY-SA 4.0）",
+        "关联": "`openai/math` 族 378（证伪 ETH）、`radar/2026-10-30-family378-formalization-gap.md`",
+        "判定": "`候选`（按 `docs/verdict-template.md`：S1–S4 过，G1–G3 未过）",
+        "性质": "**陈述卡** + **可执行复核（常数一项，第三方可复跑）**",
+        "日期": "2026-11-27"
+      },
+      "path": "radar/2026-11-27-eth-constants-2611-00517.md",
+      "related_cards": [
+        "radar/2026-10-30-family378-formalization-gap.md"
+      ],
+      "repro": [
+        "repro/eth-constants-2611.00517/recompute.py"
+      ],
+      "sha256": "e4c6af08f3a364fb8cc4fed04211bc5045972b4e24c6dda3893f283fa4a2a0c8",
+      "slug": "constants-2611-00517",
+      "tags": [
+        "executable-recheck",
+        "statement-card"
+      ],
+      "title": "arXiv:2611.00517 常数复算：ETH 反证界的「工程静默」有可执行证据",
+      "topic": "eth"
     },
     {
       "bytes": 16261,
