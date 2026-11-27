@@ -1,4 +1,4 @@
-# arXiv 直查台账（2026-11-27 轮）：材料本体 + 网络韧性/级联
+# arXiv 直查台账（2026-11-27 ~ 11-28）：材料本体 + 网络韧性/级联 + N11/N13 分诊
 
 用途：把「材料侧改走 arXiv cond-mat 直查 glass-ceramic 本体」「网络侧直查 cs.SI / physics.soc-ph
 2026-09~11 listing」这两条落到可复查的查询串与编号条目上。只做**接口翻译**与分诊，
@@ -76,3 +76,63 @@ search_query=(cat:cs.SI OR cat:physics.soc-ph) AND (abs:resilience OR abs:cascad
 - 材料侧零结果不等于「该领域无进展」，只等于「本窗口该字面词无新增」。
 - 网络侧条目未做任何数学陈述核对；要进 `radar/` 必须先按 `docs/verdict-template.md` 填 S1–S4。
 - 下一步若开卡，优先级：N11 / N13（相变语言）→ N12（算法口径）→ 其余不动。
+
+## 四、第二轮（2026-11-28）：材料词形重查 + N11/N13 分诊
+
+### 4.1 材料：三种词形、同一窗口，全部 0 条
+
+窗口 2026-09-01 ~ 2026-11-28，逐条实跑：
+
+| 查询 | 结果 |
+|---|---|
+| `abs:"glass-ceramic"` | 0 |
+| `abs:"glass ceramic"` | 0 |
+| `abs:"glass-ceramics"` | 0 |
+| `ti:"glass ceramic"` | 0 |
+
+窗口与 API 没坏：同一窗口 `cat:cond-mat.mtrl-sci` 返回近期论文（如 2611.34900 / 2611.34847 / 2611.34780）。
+所以是**这几个字面词在本窗口确实没有命中**，不是查询写错。
+
+退回词元 AND 再查一次（同窗口）：
+
+```text
+search_query=(abs:glass AND abs:ceramic AND abs:crystallization) AND submittedDate:[…]
+```
+
+返回 1 条：`2610.10874`（2026-10-07）*Ceramic Materials: From Atomic Bonding and Processing to
+Microstructure, Functional Properties, and Biomedical Applications* —— 综述，只在「陶瓷 / 显微结构」
+层面沾边，不构成微晶玻璃的可翻译对象。
+
+读数：材料线继续按「本体字面词」追是低产出的。下一轮二选一：按 `pipeline.md` 翻译词
+（crystallization / nucleation / percolation / Voronoi）查，或把材料线降为季度复核。
+
+### 4.2 网络侧 N11 / N13：按模板分诊，本轮不开卡
+
+取到摘要原文（arXiv API，2026-11-28）：
+
+| 编号 | 类目 | 摘要声称的结论 | 证据形态 |
+|---|---|---|---|
+| N11 `2610.33927` | physics.soc-ph, cond-mat.stat-mech | Watts 阈值模型 + beta 分布阈值 + beta-binomial 度分布；从无穷小种子分析级联起始，识别两条边界，其中一条产生对数修正 | 解析 + 数值，摘要未给公式编号、未提代码 |
+| N13 `2610.30745` | physics.soc-ph | 随机块模型构造的核–边网络（$r,\mu,\alpha$ 三参数）出现全局级联窗口；上边界处经两阶段级联产生双相变，类型随参数由 discontinuous-continuous 变 discontinuous-discontinuous | 解析 + 数值（摘要级），未提代码 |
+
+按 `docs/verdict-template.md` 逐条：
+
+- **S1 陈述正确：不可判** —— 只有摘要，没有公式/定理编号与逐字锚点；摘要里的「两条边界」「对数修正」无法核对量词与适用范围。
+- **S2 可编译：不可判** —— 无 Lean、无随稿代码；摘要未声明复现包。
+- **S3 证的是该命题：不可判** —— 没有可对照的命题-证明配对。
+- **S4 证明有效：不可判** —— 同上。
+
+判定：两篇都停在 `雷达命中`，**本轮不开卡**。理由有两条，缺一不可：
+
+1. 证据形态不够：建模 + 仿真类结果，摘要层面拿不出可判红的检查；开卡就会写成「论文说」，
+   正是 `docs/verdict-template.md` 要防的那种糊法。
+2. 不是 AI 产出：本仓的主线是「AI 数学声明」，这两篇是应用侧文献；按 `pipeline.md` 2.3
+   只能作接口翻译，不进 `radar/`。
+
+开卡触发条件（满足任一才重开）：
+
+- (a) 给出可写下的边界方程或阈值公式，并附数值代码/数据；
+- (b) 结论能翻成随机图阈值或渗流定理的陈述，且可机器检查；
+- (c) 作者放出可复跑的复现包（命令 + 结果 + 数值记录）。
+
+在满足之前，N11/N13 只作为「相变语言」的翻译素材留在本台账，不占卡片目录。
