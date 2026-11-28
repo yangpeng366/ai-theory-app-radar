@@ -1,0 +1,116 @@
+{
+  "schema": "ai-theory-app-radar/upstream-delta",
+  "schema_version": 1,
+  "fetched_at": "2026-11-28T18:24:37+08:00",
+  "repo": "openai/math",
+  "baseline": {
+    "manuscripts": 721,
+    "families": 373,
+    "preprint_dirs": 751
+  },
+  "current": {
+    "manuscripts": 730,
+    "families": 375,
+    "preprint_dirs": 761,
+    "formalization_sources": 186
+  },
+  "receipts": {
+    "CONTENTS.md": {
+      "bytes": 648672,
+      "sha256": "568e79e5c9d7bd33dc8ab33d3ad841de84109735d8fdcc9a41f29459705f3410"
+    },
+    "history.md": {
+      "bytes": 5674,
+      "sha256": "badbb8f33483c3ff2b41a062e9cf328d3214a8b38b3af7a3ce8fabce9166155d"
+    },
+    "lean/formalization.yaml": {
+      "bytes": 88016,
+      "sha256": "b56e17872e392e8985abaf669102ba2805719e682ee732a490d81b65ea01bc69"
+    },
+    "lean/docs/379.md": {
+      "bytes": 9679,
+      "sha256": "46db2c1905f4687a732cba2eb11f50777fb5b64aefc99b9f5a3b4824cb7e1a8c"
+    },
+    "lean/docs/380.md": {
+      "bytes": 3175,
+      "sha256": "66179283e92ef54a6f4b29aba55ca82927682583e466106ae870c15ae1cccd31"
+    }
+  },
+  "history_sections_new": [
+    "November 23, 2026",
+    "November 24, 2026"
+  ],
+  "history_claims": {
+    "added_manuscripts_1124": 9,
+    "added_manuscripts_1123": 1,
+    "titles_listed_1124": 9,
+    "new_families": [
+      379,
+      380
+    ],
+    "formalization_prose": "300 / 719 = ~42%",
+    "formalization_numerator": 300,
+    "formalization_denominator": 719,
+    "formalization_percent_stated": 42.0
+  },
+  "new_dirs": [
+    "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+    "Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026",
+    "Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026",
+    "The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026",
+    "The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026",
+    "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026",
+    "An-exponential-bound-for-sunflowers-November-24-2026",
+    "Strongly-polynomial-linear-programming-November-24-2026",
+    "Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026",
+    "VP-and-VNP-are-different-November-23-2026"
+  ],
+  "new_dirs_present": [
+    "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+    "Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026",
+    "Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026",
+    "The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026",
+    "The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026",
+    "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026",
+    "An-exponential-bound-for-sunflowers-November-24-2026",
+    "Strongly-polynomial-linear-programming-November-24-2026",
+    "Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026",
+    "VP-and-VNP-are-different-November-23-2026"
+  ],
+  "formalized_new_dirs": [
+    "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+    "Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026",
+    "Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026",
+    "The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026",
+    "The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026",
+    "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026",
+    "An-exponential-bound-for-sunflowers-November-24-2026",
+    "Strongly-polynomial-linear-programming-November-24-2026",
+    "Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026",
+    "VP-and-VNP-are-different-November-23-2026"
+  ],
+  "anchored_families": [
+    379,
+    380
+  ],
+  "headings_total": 375,
+  "headings_line_start": 373,
+  "family_docs": {
+    "379": {
+      "comparator_rows": 14,
+      "unformalized": [
+        "The paper’s extension to infinite-dimensional real Hilbert spaces remains unformalized.",
+        "The paper’s explicit $n^{\\Omega((\\log n)^{1/12})}$ lower bound for the $n\\times n$ grid remains unformalized.",
+        "The paper’s stronger $\\exp(c(\\log N)^2/(\\log\\log N)^2)$ lower bound for circuits approximating only the degree-$N$ coefficients of these polynomials remains unformalized.",
+        "The paper’s $\\Omega(Jn\\sqrt{\\log n})$ lower bound for $J\\ge1$ independent products remains unformalized, even for a single product.",
+        "The paper’s corresponding upper and conditional lower bounds for exact integer division and integer square root remain unformalized.",
+        "The paper’s lower bound of $\\lceil n^{9/4}/2\\rceil$ on the number of nonscalar multiplication or division gates at each side length $n\\ge2$ remains unformalized.",
+        "For sets of size at most $k$, the paper’s threshold $B_r^k$ with $\\log B_r=O((\\log r)^4(\\log\\log(2r))^{5/2})$ remains unformalized."
+      ]
+    },
+    "380": {
+      "comparator_rows": 9,
+      "unformalized": []
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "card_count": 11,
+  "card_count": 12,
   "cards": [
     {
       "bytes": 6785,
@@ -339,6 +339,42 @@
       ],
       "title": "第七轮（2026-11-27）：黎曼猜想声明进入「机器已认证 / 数学界未认可」双轨态",
       "topic": "seventh"
+    },
+    {
+      "bytes": 8535,
+      "date": "2026-11-28",
+      "docs": [
+        "docs/pipeline.md",
+        "docs/verdict-template.md"
+      ],
+      "families": [
+        107,
+        266,
+        378,
+        379,
+        380
+      ],
+      "id": "2026-11-28-eighth-pass",
+      "labels": {
+        "上游": "`openai/math` @ `main`，2026-11-24 发布 → **730 手稿 / 375 族 / 761 个预印本目录**",
+        "仓库": "[yangpeng366/ai-theory-app-radar](https://github.com/yangpeng366/ai-theory-app-radar)（公开仓，`main`）",
+        "复跑": "`python repro/upstream-delta-20261124/check-delta.py`（离线，7 项检查）",
+        "日期": "2026-11-28",
+        "飞书行": "`recvwuSTYb28w0`（AI理论→密码/物理/材料/网络应用雷达）"
+      },
+      "path": "radar/2026-11-28-eighth-pass.md",
+      "related_cards": [],
+      "repro": [
+        "repro/monitor-upstream.py",
+        "repro/upstream-delta-20261124/check-delta.py"
+      ],
+      "sha256": "c8f9eee930ff02ff80846150c8e59aa14d8658f1b751122269a7df2bc770e22a",
+      "slug": "pass",
+      "tags": [
+        "round-log"
+      ],
+      "title": "第八轮（2026-11-28）：上游新增族 379/380 —— 形式化覆盖 10/10，计数器三处对不上",
+      "topic": "eighth"
     }
   ],
   "schema": "ai-theory-app-radar/radar-index",

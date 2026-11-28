@@ -1,10 +1,10 @@
 {
- "fetched_at": "2026-11-01T07:01:35+08:00",
+ "fetched_at": "2026-11-28T18:27:08+08:00",
  "repos": {
   "mathcommunity/oai-math-revised": {
    "channel": "cdn",
-   "contents_sha256": "080badcb677fb80be0e695c21a8ec88bcb3a46dd3e3078ca10061e6b289be175",
-   "families": 373,
+   "contents_sha256": "568e79e5c9d7bd33dc8ab33d3ad841de84109735d8fdcc9a41f29459705f3410",
+   "families": 375,
    "family_numbers": [
     "001",
     "002",
@@ -382,19 +382,21 @@
    ],
    "family_titles_sha256": "3f877df30a2390e0548266c64d998e0e4d72545f6864aba58ada0ca052e60e9c",
    "history_sections": [
+    "November 24, 2026",
+    "November 23, 2026",
     "October 29, 2026",
     "October 26, 2026",
     "October 7, 2026"
    ],
-   "history_sha256": "f065ee13679f380356359eb09242b93187efe1a864e92780ed5a8b5b23ed4484",
-   "manuscripts": 721,
+   "history_sha256": "badbb8f33483c3ff2b41a062e9cf328d3214a8b38b3af7a3ce8fabce9166155d",
+   "manuscripts": 730,
    "max_family": 378,
-   "preprint_dirs": 751
+   "preprint_dirs": 761
   },
   "openai/math": {
    "channel": "cdn",
-   "contents_sha256": "080badcb677fb80be0e695c21a8ec88bcb3a46dd3e3078ca10061e6b289be175",
-   "families": 373,
+   "contents_sha256": "568e79e5c9d7bd33dc8ab33d3ad841de84109735d8fdcc9a41f29459705f3410",
+   "families": 375,
    "family_numbers": [
     "001",
     "002",
@@ -772,14 +774,16 @@
    ],
    "family_titles_sha256": "3f877df30a2390e0548266c64d998e0e4d72545f6864aba58ada0ca052e60e9c",
    "history_sections": [
+    "November 24, 2026",
+    "November 23, 2026",
     "October 29, 2026",
     "October 26, 2026",
     "October 7, 2026"
    ],
-   "history_sha256": "f065ee13679f380356359eb09242b93187efe1a864e92780ed5a8b5b23ed4484",
-   "manuscripts": 721,
+   "history_sha256": "badbb8f33483c3ff2b41a062e9cf328d3214a8b38b3af7a3ce8fabce9166155d",
+   "manuscripts": 730,
    "max_family": 378,
-   "preprint_dirs": 751
+   "preprint_dirs": 761
   }
  }
 }
