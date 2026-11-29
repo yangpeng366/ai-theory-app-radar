@@ -1,0 +1,134 @@
+{
+  "schema": "ai-theory-app-radar/family379-comparator-rows",
+  "schema_version": 1,
+  "source": "repro/upstream-delta-20261124/lean-docs-379.md § Comparator links",
+  "note": "14 行，按上游文档出现顺序编号。decl 是本轮在取件源码里核对到的声明名；kind=def 表示该行锚点指向定义（不是定理）。",
+  "rows": [
+    {
+      "id": 1,
+      "section": "Valiant 算术层级",
+      "statement": "Strict inclusions among VF, VBP, VP, and VNP over every field",
+      "file": "ArithmeticHierarchy.lean",
+      "anchor": [209, 211],
+      "decl": "strict_inclusions",
+      "kind": "theorem"
+    },
+    {
+      "id": 2,
+      "section": "Valiant 算术层级",
+      "statement": "Separation of exact VP and VNP over every field",
+      "file": "VPVNP.lean",
+      "anchor": [51, 54],
+      "decl": "vp_ne_vnp",
+      "kind": "theorem"
+    },
+    {
+      "id": 3,
+      "section": "有限 Fourier 变换",
+      "statement": "Forward and inverse transforms, upper and lower circuit bounds",
+      "file": "ExactFourier.lean",
+      "anchor": [232, 245],
+      "decl": "fourierComplexity",
+      "kind": "theorem"
+    },
+    {
+      "id": 4,
+      "section": "有限 Fourier 变换",
+      "statement": "Batched transforms, upper and lower circuit bounds",
+      "file": "ExactFourier.lean",
+      "anchor": [294, 310],
+      "decl": "batchedFourierComplexity",
+      "kind": "theorem"
+    },
+    {
+      "id": 5,
+      "section": "有限 Fourier 变换",
+      "statement": "Subsequential savings for exact complex DFT circuits",
+      "file": "ExactFourier.lean",
+      "anchor": [51, 57],
+      "decl": "main_theorem",
+      "kind": "theorem"
+    },
+    {
+      "id": 6,
+      "section": "有限 Fourier 变换",
+      "statement": "Uniform exact DFT and convolution with a power saving",
+      "file": "UniformFourier.lean",
+      "anchor": [317, 330],
+      "decl": "transform_main",
+      "kind": "theorem"
+    },
+    {
+      "id": 7,
+      "section": "多带图灵机整数乘法",
+      "statement": "Earlier deterministic integer multiplication upper bound",
+      "file": "NearSquareRootMultiplication.lean",
+      "anchor": [130, 151],
+      "decl": "sub_nlogn_integer_multiplication",
+      "kind": "theorem"
+    },
+    {
+      "id": 8,
+      "section": "多带图灵机整数乘法",
+      "statement": "Uniform integer multiplication upper bound with logarithmic exponent $1/2+o(1)$",
+      "file": "NearSquareRootMultiplication.lean",
+      "anchor": [105, 123],
+      "decl": "uniformIntegerMultiplication",
+      "kind": "theorem"
+    },
+    {
+      "id": 9,
+      "section": "多带图灵机整数乘法",
+      "statement": "Multitape lower bound under Weak ETH",
+      "file": "MultitapeWeakETH.lean",
+      "anchor": [371, 382],
+      "decl": "main_of_weakETH",
+      "kind": "theorem"
+    },
+    {
+      "id": 10,
+      "section": "多带图灵机整数乘法",
+      "statement": "Optimal logarithmic exponent under Weak ETH",
+      "file": "MultitapeWeakETH.lean",
+      "anchor": [387, 401],
+      "decl": "optimal_exponent_of_weakETH",
+      "kind": "theorem"
+    },
+    {
+      "id": 11,
+      "section": "矩阵乘法指数",
+      "statement": "Exact square matrix multiplication exponent",
+      "file": "MatrixExponent.lean",
+      "anchor": [106, 107],
+      "decl": "square_exponent",
+      "kind": "theorem"
+    },
+    {
+      "id": 12,
+      "section": "矩阵乘法指数",
+      "statement": "Exact dual matrix multiplication exponent",
+      "file": "MatrixExponent.lean",
+      "anchor": [110, 118],
+      "decl": "dual_exponent",
+      "kind": "theorem"
+    },
+    {
+      "id": 13,
+      "section": "矩阵乘法指数",
+      "statement": "Exact rectangular matrix multiplication exponent",
+      "file": "MatrixExponent.lean",
+      "anchor": [121, 131],
+      "decl": "rectangular_exponent",
+      "kind": "theorem"
+    },
+    {
+      "id": 14,
+      "section": "向日葵",
+      "statement": "Fixed-base bound for an $r$-petal sunflower",
+      "file": "Sunflower.lean",
+      "anchor": [13, 17],
+      "decl": "erdosRadoSunflower",
+      "kind": "theorem"
+    }
+  ]
+}

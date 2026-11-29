@@ -1,0 +1,115 @@
+{
+  "schema": "ai-theory-app-radar/family379-gaps",
+  "schema_version": 1,
+  "source": [
+    "repro/upstream-delta-20261124/lean-docs-379.md（上游 lean/docs/379.md 本地留档）",
+    "repro/family379-gap/evidence/contents-379.txt（CONTENTS.md 族 379 整节，sha256 见同目录 README）"
+  ],
+  "status_vocabulary": {
+    "missing": "Lean 表层完全没有对应陈述",
+    "rate-only": "定性结论已覆盖，但论文的显式率/指数没有覆盖",
+    "partial": "论文一条结论拆成两半：一半覆盖、一半缺失"
+  },
+  "note": "paper_quote 与 lean_quote 都是逐字片段，check-gap.py 的 G1/G11 会在本地留档里逐字比对；lean_surrogate_exists=false 表示 doc 里连替代陈述都没给。",
+  "gaps": [
+    {
+      "id": "G-01",
+      "manuscript": "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+      "paper_quote": "Over any field, we assign costs to tensors with indices placed in a real Hilbert space so that a bit shared by two sites costs exactly their distance.",
+      "paper_quantity": "定义域：下标所在空间的维数 d，从 d<∞ 扩到 d=∞",
+      "lean_quote": "Over every field, Lean constructs prices for tensors whose indices lie at sites in Euclidean space of any finite dimension.",
+      "lean_surrogate_exists": true,
+      "surface_rows": [],
+      "status": "missing",
+      "gap_kind": "参数域（维数→∞）",
+      "why_not_constant": "不是常数或率的问题：Lean 侧的 mean width 对应只在有限维凸图上成立，取 d→∞ 需要一条新的极限/存在性引理，不能把 'any finite dimension' 的陈述直接换成 ℓ²。",
+      "boundary": "本卡只判「未见对应陈述」，不判「上游不可能有」：只取件 lean/docs/379.md 与 8 个 Comparator 文件。",
+      "next_action": "在 Comparator 里找是否有 Hilbert 空间版本的 price 定义；没有就记为上游已知缺口，不再花轮次。"
+    },
+    {
+      "id": "G-02",
+      "manuscript": "Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026",
+      "paper_quote": "It belongs to $`\\mathsf{VNP}`$ and requires arithmetic circuits of size $`n^{\\Omega((\\log n)^{1/12})}`$.",
+      "paper_quantity": "n×n 网格的显式下界 n^{Ω((log n)^{1/12})}（等价 exp(Ω((log n)^{13/12})))",
+      "lean_quote": "For the square-grid family, Lean rules out polynomial-size degree-component border circuits.",
+      "lean_surrogate_exists": true,
+      "surface_rows": [2],
+      "status": "rate-only",
+      "gap_kind": "显式率（非多项式→具体指数）",
+      "why_not_constant": "「不是多项式」只给出 n^{ω(1)}，与 n^{Ω((log n)^{1/12})} 是同一定性结论但率不同；从 ω(1) 到 (log n)^{1/12} 需要新的定量估计，不是改写常数。",
+      "boundary": "「rules out polynomial-size」是上游自述；本卡未读 VPVNP 的证明体，只核对 Comparator 陈述行与锚点。",
+      "next_action": "若要做，先看 VPVNP.lean 的证明模块是否已含 log 因子；否则记为纯率缺口。"
+    },
+    {
+      "id": "G-03",
+      "manuscript": "Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026",
+      "paper_quote": "We prove that over every field, arithmetic circuits for the directed Hamiltonian cycle polynomial of order $`N`$ require at least $`\\exp\\!\\bigl(c(\\log N)^2/(\\log\\log N)^2)\\bigr)`$ gates for all sufficiently large $`N`$.",
+      "paper_quantity": "统一超多项式率 exp(c(log N)²/(log log N)²)，一个 c 与一个阈值",
+      "lean_quote": "Its exact circuit size exceeds $n^C$ for every fixed $C\\ge1$ and all sufficiently large $n$, uniformly in each characteristic.",
+      "lean_surrogate_exists": true,
+      "surface_rows": [],
+      "status": "rate-only",
+      "gap_kind": "量词形状（∀C 的 N^C → ∃c 的闭式超多项式）",
+      "why_not_constant": "∀C ∃N₀ 的 N^C 已蕴含「超多项式」（否则被某个 C 挡住），但蕴含不出闭式率；要给率必须把 C 与阈值的关系显式化（C 与 c 的换算）。",
+      "boundary": "这条只对 exact circuits 判；论文的近似系数版（只逼近次数 N 系数）在 doc 里另有一段，本卡按 doc 口径合并记。",
+      "next_action": "把「∀C ∃N₀」到「exp(c(logN)²/(loglogN)²)」的换算写成一条不等式链，看是否只差一个 log 因子。"
+    },
+    {
+      "id": "G-04",
+      "manuscript": "The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026",
+      "paper_quote": "Formal polynomial multiplication has the same logarithmic exponent over every field, including for batches of independent products.",
+      "paper_quantity": "J≥1 个独立乘积的 Ω(Jn√log n) 下界，J=1 也未形式化",
+      "lean_quote": "For formal polynomial multiplication, Lean proves an $O_\\varepsilon(n(1+\\log n)^{1/2+\\varepsilon})$ upper bound using integer-coefficient circuits that specialize to every field.",
+      "lean_surrogate_exists": true,
+      "surface_rows": [3, 4],
+      "status": "partial",
+      "gap_kind": "上界已覆盖（差常数）、下界整条缺失",
+      "why_not_constant": "上界 (1+log n)^{1/2+ε} 与 (log n)^{1/2+o(1)} 只差 ≤2^{1/2+ε} 的常数因子，算覆盖；下界不是率的问题而是整条不存在，表面 3/4 行是「变换」的界，不是「多项式乘法」的界。",
+      "boundary": "变换（transform）与形式多项式乘法（formal polynomial multiplication）是不同对象：3/4 行不能当 4 号的替代。",
+      "next_action": "查 UniformFourier 的 convolution 目标是否够强到覆盖多项式乘法下界；若只是上界，保持 partial。"
+    },
+    {
+      "id": "G-05",
+      "manuscript": "The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026",
+      "paper_quote": "Exact integer division and integer square root have the same upper and conditional lower bounds.",
+      "paper_quantity": "整除与整数平方根：上界 n(1+log n)^{1/2+o(1)}、Weak ETH 下 Ω(n√log n)",
+      "lean_quote": "",
+      "lean_surrogate_exists": false,
+      "surface_rows": [],
+      "status": "missing",
+      "gap_kind": "整条缺失（无陈述、无证明）",
+      "why_not_constant": "doc 的整数段只写乘法（7/8/9/10 四行都是乘法）；除法/开方的归约在 Lean 侧没有任何对应声明。",
+      "boundary": "本卡只证明「取件的 14 行里没有」；不能推出上游其它模块没有。",
+      "next_action": "低优先：乘法上界已被形式化，除法若只是归约，可留缺口不补。"
+    },
+    {
+      "id": "G-06",
+      "manuscript": "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026",
+      "paper_quote": "For each $`n\\ge2`$, a formal arithmetic circuit multiplying two $`n\\times n`$ matrices needs at least $`n^{9/4}/2`$ multiplication or division gates.",
+      "paper_quantity": "每个边长 n≥2 处 ⌈n^{9/4}/2⌉ 个非标量乘/除门",
+      "lean_quote": "In any circuit for matrix multiplication, the total number of multiplication and division gates is at least half the tensor rank over the algebraic closure of $F$.",
+      "lean_surrogate_exists": true,
+      "surface_rows": [11, 12, 13],
+      "status": "missing",
+      "landed": true,
+      "gap_kind": "缺输入引理（rank ≥ n^{9/4}）+ 缺计数装置（非标量 vs 全部算术门）",
+      "why_not_constant": "形式化只给门数 ≥ ½·rank；要落到 ⌈n^{9/4}/2⌉ 需 rank⟨n,n,n⟩ ≥ n^{9/4}，而取件材料里没有这条输入引理，也没有「非标量门」的计数装置（Comparator 的 Gate 无除法、cost 把加减乘都记 1）。",
+      "boundary": "⌈n^{9/4}/2⌉ 与论文的 n^{9/4}/2 是文档口径差（n 为奇数时 n^{9/4} 非整数）；本卡按 doc 的 ⌈⌉ 记，并在 G7/G8 判两者数值一致。",
+      "next_action": "把「门数 ≥ ½·rank」+「rank ≥ n^{9/4}」写成两条可提交 Statement，先提 ½·rank 那条的 nonscalar 版本。"
+    },
+    {
+      "id": "G-07",
+      "manuscript": "An-exponential-bound-for-sunflowers-November-24-2026",
+      "paper_quote": "The base depends only on $`r`$ and satisfies $`\\log B_r=O((\\log r)^4(\\log\\log(2r))^{5/2})`$.",
+      "paper_quantity": "规模 ≤k 的集合阈值 B_r^k，log B_r=O((log r)^4 (log log 2r)^{5/2})",
+      "lean_quote": "For each integer $r\\ge3$ there is an integer $C_r\\ge1$ such that any finite family of more than $C_r^k$ distinct $k$-element sets contains an $r$-petal sunflower, meaning $r$ sets with identical pairwise intersections.",
+      "lean_surrogate_exists": true,
+      "surface_rows": [14],
+      "status": "partial",
+      "gap_kind": "存在性常数 → 显式上界",
+      "why_not_constant": "已形式化的是 ∃C_r 的固定底；论文给的是 B_r 的显式量级。两者格式相同（都是 C^k），差的正是「C 的显式界」——这一条与其它缺口不同，可以只补一条算术估计而不用重做结构。",
+      "boundary": "只判 Comparator 陈述（14 行）与 doc 文本；Sunflower.lean 仅 22 行，显然是陈述外壳。",
+      "next_action": "把 log B_r 的显式界写成一条 `∃ C, log C ≤ ...` 的引理草案，挂到同一 Comparator 陈述旁。"
+    }
+  ]
+}

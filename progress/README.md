@@ -2,6 +2,16 @@
 
 按时间倒序追加。每轮最少写：做了什么、证据、下一步。
 
+## 2026-11-29 · 族 379 形式化差距逐条表 + 先落 ⌈n^{9/4}/2⌉ + 定 107/379 去重口径
+
+- 取件：8 个 `lean/ComparatorChallenges/*.lean` 实取（`ref_sha=3344da5`，字节+sha256 落 manifest），`CONTENTS.md` 哈希与 11-28 快照一致
+- 对表：14 条 Comparator 行 × 7 条自述缺口（3 missing / 2 rate-only / 2 partial），14 锚点全落地，8/8 文件均为陈述面（合计 15 处 `sorry`）
+- 先落：`⌈n^{9/4}/2⌉` 归为「缺输入引理 rank≥n^{9/4} + 缺非标量计数装置」；交叉点 n=82（n≤81 已被 ½·3n² 蕴含）
+- 去重：107 的五条数值子结论均被 379 蕴含（含 `ω(1,0.709,1)=2.0616<2.092`），`ω` 系列只计 1 条，107 标 `superseded-by:379`
+- 证据：`python repro/family379-gap/check-gap.py` → `RESULT: PASS (12 checks, 12 PASS, 0 FAIL)`；`--self-demo` 让 G1/G3 转红
+- 产出：`radar/2026-11-29-family379-formalization-gap.md`、`repro/family379-gap/`、`docs/pipeline.md` 2.1.1
+- 下一步：提 `nonscalarCost` 与 `rank ≥ n^{9/4}` 的陈述；查 `VPVNP` 证明模块是否已有 `(log n)^{1/12}`
+
 ## 2026-11-27 · 第七轮雷达：黎曼猜想声明分级 + 5 篇 arXiv 实取
 
 - 触发：F 盘掉盘（原副本 `F:\github\`），工作副本迁至 `E:\gitAll\ai-theory-app-radar`（HEAD `18059a0`，与 origin/main 一致）

@@ -1,0 +1,69 @@
+{
+  "schema": "ai-theory-app-radar/family379-comparator-sources",
+  "schema_version": 1,
+  "repo": "openai/math",
+  "ref": "main",
+  "ref_sha": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "ref_sha_date": "2026-11-25T00:18:47Z",
+  "fetched_at": "2026-11-29T13:10:00+08:00",
+  "source": "https://api.github.com/repos/openai/math/contents/lean/ComparatorChallenges/<name> (Accept: application/vnd.github.raw)",
+  "caveat": "ref_sha 是取件后读到的 main HEAD；取件本身按 main 解析，未用 sha 固定，故若上游在取件与读 sha 之间 push，文件可能来自相邻提交。sha256 是本地实际字节。",
+  "files": [
+    {
+      "name": "ArithmeticHierarchy.lean",
+      "bytes": 7947,
+      "sha256": "a46e9ed6ef817bc3b0a0b1a6fd2c7354546947eb09e30abca71e9a8cb25dfcf9",
+      "lines": 217,
+      "sorrys": 1
+    },
+    {
+      "name": "ExactFourier.lean",
+      "bytes": 11929,
+      "sha256": "5647dfdad6071be05e6445534ad417f88aec0c9cdbe2ec7dd029eabd708571d4",
+      "lines": 316,
+      "sorrys": 3
+    },
+    {
+      "name": "MatrixExponent.lean",
+      "bytes": 4504,
+      "sha256": "a56cd2267e261903bb62e18eaa4f4663c81dfea83510f20eb19617a42e640534",
+      "lines": 137,
+      "sorrys": 3
+    },
+    {
+      "name": "MultitapeWeakETH.lean",
+      "bytes": 14660,
+      "sha256": "b7725b815629c3b275a85988081beb1810016e9334e92b689af5c36e9f3267a3",
+      "lines": 406,
+      "sorrys": 2
+    },
+    {
+      "name": "NearSquareRootMultiplication.lean",
+      "bytes": 5662,
+      "sha256": "29701b0ccef385b102bc3193484d9e0a5ecde3ec0005233bd87806d570413607",
+      "lines": 155,
+      "sorrys": 2
+    },
+    {
+      "name": "Sunflower.lean",
+      "bytes": 616,
+      "sha256": "43317822d09ffe789c5596b3a0fa29c277cb4151a12bbdc274958f5ac9452589",
+      "lines": 23,
+      "sorrys": 1
+    },
+    {
+      "name": "UniformFourier.lean",
+      "bytes": 13003,
+      "sha256": "4c571f275bd7506c3ccd1e6d78f2fca77e07112c969c1c62ad8359d61544ec74",
+      "lines": 337,
+      "sorrys": 2
+    },
+    {
+      "name": "VPVNP.lean",
+      "bytes": 2460,
+      "sha256": "61ec766b6419dbfd942001c29aa2756aab4d8290a6fedaaa46637eb297d2eb98",
+      "lines": 60,
+      "sorrys": 1
+    }
+  ]
+}

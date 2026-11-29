@@ -1,5 +1,5 @@
 {
-  "card_count": 12,
+  "card_count": 13,
   "cards": [
     {
       "bytes": 6785,
@@ -375,6 +375,38 @@
       ],
       "title": "第八轮（2026-11-28）：上游新增族 379/380 —— 形式化覆盖 10/10，计数器三处对不上",
       "topic": "eighth"
+    },
+    {
+      "bytes": 13120,
+      "date": "2026-11-29",
+      "docs": [
+        "docs/pipeline.md"
+      ],
+      "families": [
+        107,
+        379
+      ],
+      "id": "2026-11-29-family379-formalization-gap",
+      "labels": {
+        "复跑脚本": "[`repro/family379-gap/`](../repro/family379-gap/README.md)（离线，12 项检查，`G1..G12`）",
+        "性质": "**形式化差距（逐条量化）** + **一条先落的定量差距（门数下界）**",
+        "日期": "2026-11-29",
+        "来源": "[openai/math](https://github.com/openai/math) `lean/docs/379.md` @ `3344da5`（2026-11-25）+ `lean/ComparatorChallenges/*.lean` 8 个文件实取",
+        "飞书行": "`recvwuSTYb28w0`（AI理论→密码/物理/材料/网络应用雷达）"
+      },
+      "path": "radar/2026-11-29-family379-formalization-gap.md",
+      "related_cards": [],
+      "repro": [
+        "repro/family379-gap",
+        "repro/family379-gap/README.md"
+      ],
+      "sha256": "fae2c11d13bf97fe3e4b7407282a144ae1e5dc51b790b81e8f4b075db2c74e4c",
+      "slug": "formalization-gap",
+      "tags": [
+        "formalization-gap"
+      ],
+      "title": "族 379：形式化差距逐条表（14 条 Comparator 行 × 7 条自述缺口）",
+      "topic": "family379"
     }
   ],
   "schema": "ai-theory-app-radar/radar-index",

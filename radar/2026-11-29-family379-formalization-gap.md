@@ -1,0 +1,179 @@
+# 族 379：形式化差距逐条表（14 条 Comparator 行 × 7 条自述缺口）
+
+日期：2026-11-29  
+来源：[openai/math](https://github.com/openai/math) `lean/docs/379.md` @ `3344da5`（2026-11-25）+ `lean/ComparatorChallenges/*.lean` 8 个文件实取  
+飞书行：`recvwuSTYb28w0`（AI理论→密码/物理/材料/网络应用雷达）  
+性质：**形式化差距（逐条量化）** + **一条先落的定量差距（门数下界）**  
+复跑脚本：[`repro/family379-gap/`](../repro/family379-gap/README.md)（离线，12 项检查，`G1..G12`）
+
+---
+
+## 一、一句话结论
+
+> 族 379 的 7 条自述缺口不是同一种东西：**1 条缺结构（除法/开方整条没有）、3 条缺输入引理（含本轮先落的门数下界）、2 条只缺显式率、1 条只缺常数的显式界**。
+> 本轮把 `⌈n^{9/4}/2⌉` 这条拆到可判红：形式化侧只给「门数 ≥ ½·张量秩」，
+> 落到具体门数还差 **rank⟨n,n,n⟩ ≥ n^{9/4}** 这条输入引理，而 Comparator 表层**连「非标量门」的计数装置都没有**（`Gate` 无除法构造子，`cost` 把加减乘都记 1）。
+> 同一条结论在**族 107** 里也出现过（`ω ≤ 9/4` over ℂ）：按陈述强度去重后**只计一次**，主条目归族 379。
+
+---
+
+## 二、取件与锚点：14 行全部落地
+
+8 个 `ComparatorChallenges/*.lean` 实取（字节与 sha256 见 `comparator/manifest.json`，`ref_sha=3344da5`），
+14 个锚点逐个解析到文件行列，并核对锚点区间内确实有该声明（`G3`）：
+
+| # | Comparator 行（截断） | 锚点 | 区间内实测声明 | 性质 |
+|---|---|---|---|---|
+| 1 | Strict inclusions VF⊂VBP⊂VP⊂VNP over every field | `ArithmeticHierarchy.lean#L209-L211` | `strict_inclusions` | 陈述 + `sorry` |
+| 2 | Separation of exact VP and VNP | `VPVNP.lean#L51-L54` | `vp_ne_vnp` | 陈述 + `sorry` |
+| 3 | Forward/inverse transforms, upper+lower bounds | `ExactFourier.lean#L232-L245` | `fourierComplexity`（`FourierComplexityTheorem` 在 L232） | 陈述 + `sorry` |
+| 4 | Batched transforms, upper+lower bounds | `ExactFourier.lean#L294-L310` | `batchedFourierComplexity` | 陈述 + `sorry` |
+| 5 | Subsequential savings for exact complex DFT | `ExactFourier.lean#L51-L57` | `main_theorem` | 陈述 + `sorry` |
+| 6 | Uniform exact DFT and convolution | `UniformFourier.lean#L317-L330` | `transform_main`（L330 另有 `convolution_main`） | 陈述 + `sorry` |
+| 7 | Earlier deterministic integer multiplication | `NearSquareRootMultiplication.lean#L130-L151` | `sub_nlogn_integer_multiplication` | 陈述 + `sorry` |
+| 8 | Uniform integer multiplication, exponent 1/2+o(1) | `NearSquareRootMultiplication.lean#L105-L123` | `uniformIntegerMultiplication` | 陈述 + `sorry` |
+| 9 | Multitape lower bound under Weak ETH | `MultitapeWeakETH.lean#L371-L382` | `main_of_weakETH` | 陈述 + `sorry` |
+| 10 | Optimal logarithmic exponent under Weak ETH | `MultitapeWeakETH.lean#L387-L401` | `optimal_exponent_of_weakETH` | 陈述 + `sorry` |
+| 11 | Exact square matrix multiplication exponent | `MatrixExponent.lean#L106-L107` | `square_exponent` | 陈述 + `sorry` |
+| 12 | Dual exponent | `MatrixExponent.lean#L110-L118` | `dual_exponent` | 陈述 + `sorry` |
+| 13 | Rectangular exponent formula | `MatrixExponent.lean#L121-L131` | `rectangular_exponent` | 陈述 + `sorry` |
+| 14 | Fixed-base bound for an r-petal sunflower | `Sunflower.lean#L13-L17` | `erdosRadoSunflower` | 陈述 + `sorry` |
+
+**这张表的用途是定性质，不是定真假**：8 个文件**每一个都含 `sorry`**（`G5`），
+`MatrixExponent.lean` 恰 3 处、`ExactFourier.lean` 3 处、`UniformFourier.lean` 2 处、`MultitapeWeakETH.lean` 2 处。
+即 Comparator 面是**陈述面**，证明体在别处；本卡没有取证明体，也没有编译。
+
+---
+
+## 三、7 条自述缺口逐条表（主产物）
+
+`paper` 列为 `CONTENTS.md` 族 379 各手稿段原文（`evidence/contents-379.txt`），`lean` 列为 `lean/docs/379.md` 原文：
+
+| 缺口 | 论文侧定量 | Lean 侧替代 | 类型 | 判定 |
+|---|---|---|---|---|
+| **G-01** 无限维实 Hilbert 推广 | 下标空间维数 d→∞ | 「Euclidean space of any finite dimension」+ 有限维凸图上的归一化 mean width | 参数域 | missing |
+| **G-02** n×n 网格下界 | `n^{Ω((log n)^{1/12})}` | 「rules out polynomial-size degree-component border circuits」 | 显式率 | rate-only |
+| **G-03** 只逼近次数 N 系数的下界 | `exp(c(log N)^2/(log log N)^2)` | 「exceeds n^C for every fixed C≥1」 | 量词形状 | rate-only |
+| **G-04** J≥1 独立乘积下界 | `Ω(Jn√log n)`，J=1 也未证 | 只有上界 `O_ε(n(1+log n)^{1/2+ε})` | 上界覆盖/下界缺 | partial |
+| **G-05** 整除与整数平方根 | 上界 + Weak ETH 条件下界 | 无（doc 整数段四行全是乘法） | 整条缺失 | missing |
+| **G-06** 每边长 n 的门数下界 | `⌈n^{9/4}/2⌉` 个非标量乘/除门 | 「门数 ≥ ½·张量秩 over algebraic closure」 | 缺输入引理 + 缺计数装置 | missing |
+| **G-07** 向日葵阈值 | `B_r^k`，`log B_r=O((log r)^4(log log 2r)^{5/2})` | 「∃C_r，>C_r^k 即含 r-花瓣」 | 存在性常数 | partial |
+
+计数：**3 missing / 2 rate-only / 2 partial**。三条读数：
+
+1. **G-04 的上界只差常数**：`(1+log n)^{1/2+ε}` 与 `(log n)^{1/2+o(1)}` 相差 ≤ `2^{1/2+ε}`，算覆盖；缺的是下界，且表面第 3/4 行是**变换**的界，不是**形式多项式乘法**的界，不能互替。
+2. **G-03 是量词问题不是率问题**：`∀C ∃N₀` 已蕴含「不是多项式」，但蕴含不出闭式超多项式率；要把 C 与阈值的关系显式化。
+3. **G-06 是唯一一条「拆开就能写下来」的**：形式化侧已经有一条不等式垫底（门数 ≥ ½·秩），差的是一条输入引理与一套计数装置——见下一节。
+
+---
+
+## 四、先落的一条：`⌈n^{9/4}/2⌉` 门数下界
+
+### 4.1 三方对照
+
+| 面 | 原文 |
+|---|---|
+| `CONTENTS.md`（手稿段） | “For each $`n\ge2`$, a formal arithmetic circuit multiplying two $`n\times n`$ matrices needs at least $`n^{9/4}/2`$ multiplication or division gates.” |
+| `lean/docs/379.md`（形式化范围） | “The paper’s lower bound of `$\lceil n^{9/4}/2\rceil$` on the number of nonscalar multiplication or division gates at each side length `$n\ge2$` remains unformalized.” |
+| `lean/ComparatorChallenges/MatrixExponent.lean` | 只有 `square_exponent`（`formalOmega F 1 1 1 = 9/4`）、`dual_exponent`、`rectangular_exponent` 三条陈述，**没有门数陈述** |
+
+论文写 `n^{9/4}/2`、doc 写 `⌈n^{9/4}/2⌉`：这是**文档口径差**，不是矛盾——n 为奇数时 `n^{9/4}` 非整数，加取整才可作门数。
+`G6` 逐 n 复核取整自洽（`exact ≤ ⌈exact⌉ < exact+1`，n=2..2048 全部成立），并顺带验了不撞朴素上界 `n^3`。
+
+### 4.2 代码层的三个事实（`G8` 可判红）
+
+1. `Gate` 的构造子恰是 `{constant, input, add, sub, mul}`——**没有除法**。doc 那句「allowing division preserves the square exponent」不在表层。
+2. `Gate.cost` 把 `add / sub / mul` 都记 `1`，`constant / input` 记 `0`——**没有「非标量」概念**，因而「非标量乘除门数」在现有装置里**无法表述**。
+3. `MatrixExponent.lean` 全文无 `rank`、无 `nonscalar` 字样——doc 里那句「≥ ½·张量秩」也不在表层，它在证明模块里。
+
+### 4.3 缺的是哪条引理
+
+形式化侧垫底的不等式是
+
+```text
+(# multiplication-or-division gates) ≥ ½ · tensorRank(⟨n,n,n⟩) over algebraic closure of F
+```
+
+要得到 `⌈n^{9/4}/2⌉`，需要 **`tensorRank(⟨n,n,n⟩) ≥ n^{9/4}`**。
+这条在取件的 8 个文件与 `lean/docs/379.md` 里**都没有出现**，doc 也没说它由哪条引理得到——这就是「差距」的具体位置：不是常数改写，是**缺一条输入**。
+
+### 4.4 数值：这条界从哪一段开始是新的
+
+`G7` 实算（`1.5n² = ½·(3n²)`，经典秩下界 `3n²−o(n²)` 只作对照，本卡未复算其证明）：
+
+| n | `n^{9/4}/2` | `⌈n^{9/4}/2⌉` | `1.5n²` | `n³`（朴素电路） | 已被 3n² 蕴含？ |
+|---|---|---|---|---|---|
+| 2 | 2.38 | 3 | 6.0 | 8 | 是 |
+| 16 | 256.0 | 256 | 384.0 | 4096 | 是 |
+| 64 | 5792.6 | 5793 | 6144.0 | 262144 | 是 |
+| 81 | 9841.5 | 9842 | 9841.5 | 531441 | 是（恰等） |
+| 82 | 10117.0 | 10117 | 10086.0 | 551368 | **否** |
+| 256 | 131072.0 | 131072 | 98304.0 | 16777216 | **否** |
+| 1024 | 2965820.8 | 2965821 | 1572864.0 | 1073741824 | **否** |
+
+闭式：`n^{9/4}/2 > 1.5n² ⟺ n^{1/4} > 3 ⟺ n > 81`。
+所以**相对经典 `3n²` 秩下界，这条门数界只在 n ≥ 82 是新内容**；n ≤ 81 段是既有秩下界的推论。
+这不是否定上游，只是把「新在哪」量出来——引用这条界时必须带 `n ≥ 82` 才不虚。
+
+### 4.5 可提交的陈述草案（未编译，仅形态）
+
+```lean
+/-- 非标量乘/除门的下界：每边长 n≥2 处至少 ⌈n^{9/4}/2⌉。 -/
+theorem nonscalar_gates_at_least (F : Type*) [Field F] (n : ℕ) (hn : 2 ≤ n)
+    (P : MatrixAlgorithm F n n n) (hP : FormalCorrect P) :
+    ⌈(n : ℝ) ^ ((9 : ℝ) / 4) / 2⌉₊ ≤ nonscalarCost P := by
+  sorry
+```
+
+要让它可证，先补两件：`nonscalarCost`（只数乘除、不数加减的计数装置）与 `tensorRank_ge`（`rank ⟨n,n,n⟩ ≥ n^{9/4}`）。
+
+---
+
+## 五、计数口径（族 107 / 379）
+
+### 5.1 两条族级陈述
+
+| 族 | 陈述（`CONTENTS.md` 原文摘） |
+|---|---|
+| 107 | “Proves `$\omega\le9/4$` over ℂ … Further square bounds give ω < 2.258 outside finitely many positive characteristics and ω < 2.371054886006746 over every fixed field.” |
+| 379 | “The square matrix multiplication exponent is `$`9/4`$` over every field.” |
+
+### 5.2 蕴含是数值可判的（`G9`）
+
+族 379 的矩形指数公式在本轮被独立复算（照 `rectangular_exponent` 的写法实现），据此：
+
+| 107 的子结论 | 379 侧的对应读数 | 结果 |
+|---|---|---|
+| `ω ≤ 9/4` over ℂ | `ω = 9/4` over **every** field（等式，且域更大） | 蕴含，且更强 |
+| `ω < 2.258`（除有限多正特征） | `9/4 = 2.25 < 2.258` | 蕴含 |
+| `ω < 2.371054886006746` over every fixed field | `2.25 < 2.371054886006746` | 蕴含 |
+| `α > 0.465`（char 0） | `α(F) = 1/2`；公式 `ω(1,1,1/2)=2` 恰成立，`ω(1,1,0.51)>2` | 蕴含 |
+| `ω(1,0.709,1) < 2.092` | 公式算得 `2.0616093088857546` | 蕴含 |
+
+### 5.3 规则（已写入 `docs/pipeline.md` 2.1）
+
+1. **计数单位是「结论」不是「族」**：同一断言被多族陈述时只计一次，**主条目取最新且最强的一族**（当前方形 ω：主条目 379，107 标 `superseded-by:379`），**不重复计数**。
+2. **旧族保留未被蕴含的独有子结论**；判定只看陈述本身（域、等式/不等式、量词），不看族号先后；数值上更弱的界视为被蕴含。
+3. **证据等级不继承**：107 是已发表论文的界，379 目前只有「陈述 + `sorry`」；合并计数时每条结论挂自己的证据等级，主条目**不**借用旧族的证据强度。
+
+结论：`ω` 系列在雷达里**只算 1 条**，不再是「107 一条 + 379 一条」两条。
+
+---
+
+## 六、边界声明（必随结论同读）
+
+1. 本轮**未编译 Lean、未跑 Comparator、未读任何 `paper.pdf`**。所有 Lean 侧判断来自**源码文本**（声明名、构造子、`cost` 分支、锚点行号），不是 kernel check。
+2. 「Comparator 面是陈述面」的依据是 8 个文件各有 ≥1 处 `sorry`；**不能**推出证明体不存在——证明体在 `lean/OAI/**`，本轮未取。
+3. G-01/G-02/G-04/G-05/G-07 的判定范围是**本轮取件的 8 个文件 + `lean/docs/379.md`**；上游其它模块若另有陈述，本轮看不到，故按「取件范围内未发现」记账。
+4. `3n²−o(n²)` 秩下界是**外部文献输入**，本卡只作对照，未复算其证明；4.4 的「n ≥ 82 才是新内容」依赖这条对照，不依赖它的正确性以外的任何本仓结论。
+5. 5.2 的蕴含是**陈述层面**的：前提是族 379 的陈述**成立**。本卡不判断 379 是否成立，也不判断 107 与 379 谁先发表。
+6. `ref_sha=3344da5` 是取件后读到的 `main` HEAD；取件按 `main` 解析，未用 sha 固定（`manifest.json` 的 `caveat` 已写明）。同次取到的 `CONTENTS.md` sha256 与 11-28 快照回执一致（`568e79e5…`）。
+
+---
+
+## 七、下一轮
+
+1. 按 4.5 的形态提两件东西：`nonscalarCost` 计数装置 + `rank ⟨n,n,n⟩ ≥ n^{9/4}` 输入引理；先只提陈述，不追求证。
+2. 逐 `Comparable` 复核 G-02 的率：看 `VPVNP` 的证明模块里是否已有 `(log n)^{1/12}` 的痕迹，避免把「缺率」误记成「缺结论」。
+3. 把 5.3 的第 2 条规则套到其余重叠族（191/266 之类已有「一结论多族号」的候选），看是否还有第二处需要标 `superseded-by`。
+4. 不动 `monitor-upstream.py` 的族号抽取（上一轮已记 C6），本轮不重复。

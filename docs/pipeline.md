@@ -1,6 +1,6 @@
 # AI 理论 → 密码 / 物理 / 工程：雷达流水线
 
-更新：2026-10-21  
+更新：2026-11-29  
 仓库：本目录（F:\github\ai-theory-app-radar）
 关联表：[项目方向](https://my.feishu.cn/base/Vb6pb5SJ4aWpEpsqPxvcR5Tqnte?table=tbl2XGd8bO10NBY5&view=vewK5iifVn)
 
@@ -48,7 +48,7 @@ AI 数学产出速度已超过人类审稿速度。跟进重点不是追每一�
 
 | 源 | 用途 |
 |---|---|
-| [openai/math](https://github.com/openai/math) | 规模最大的 AI 数学手稿库（**721 篇 / 373 族 / 最大族号 378**，2026-11-01 实测；约 42% 顶线结果有 Lean）。增量由 [`repro/monitor-upstream.py`](../repro/monitor-upstream.py) 自动盯 |
+| [openai/math](https://github.com/openai/math) | 规模最大的 AI 数学手稿库（**730 篇 / 375 族 / 最大族号 380**，2026-11-24 发布实测；约 41% 顶线结果有 Lean，分母按 730 计）。增量由 [`repro/monitor-upstream.py`](../repro/monitor-upstream.py) 自动盯 |
 | [VibeMathed](https://vibemathed.com/) / [mrconter1/vibemathed](https://github.com/mrconter1/vibemathed) | 社区策展的 AI 参与数学结果清单 |
 | [frenzymath/HolomorphicAnosov](https://github.com/frenzymath/HolomorphicAnosov) | 研究级猜想 + 完整形式化范本 |
 | [MechMath/MechMath-agent-team](https://github.com/MechMath/MechMath-agent-team) | NL-Prover / FL-Prover / KB-Manager 模板 |
@@ -60,6 +60,19 @@ AI 数学产出速度已超过人类审稿速度。跟进重点不是追每一�
 - 量子密码：QKD / BB84 / LOCC / entropic bound
 - 控制与物理：Lyapunov / region of attraction / Vlasov–Maxwell / Heisenberg
 - 工程算法：matrix multiplication / edit distance / bin packing / sparsest cut
+
+### 2.1.1 计数口径（族 107 / 379）
+
+同一结论被多个族号背书时，避免「一次结果记两次」的规则（2026-11-29 定，首个适用对象是 `ω=9/4`）：
+
+1. **计数单位是「结论」不是「族」**。同一断言被多族陈述时**只计一次**，**主条目取最新且陈述最强的一族**；旧族保留其未被蕴含的独有子结论，标 `superseded-by:<新族号>`，**不重复计数**。
+2. **蕴含只看陈述**：域（ℂ vs every field）、等式 vs 不等式、量词（∀C vs ∃c），不看族号先后；数值上更弱的界（如 `2.258 > 2.25`）视为被蕴含。
+3. **证据等级不继承**：主条目挂自己的证据等级（论文 / 陈述+`sorry` / 已编译），不借用旧族的证据强度。
+
+当前落地：族 107 的 `ω ≤ 9/4`（ℂ）与 `ω < 2.258`、`ω < 2.371054886006746`、`α > 0.465`、`ω(1,0.709,1) < 2.092` 五条，
+在陈述层面均被族 379 的 `ω = 9/4`（every field）与矩形指数公式蕴含（逐条数值复核见
+[`radar/2026-11-29-family379-formalization-gap.md`](../radar/2026-11-29-family379-formalization-gap.md) 第五节、`repro/family379-gap/check-gap.py` 的 `G9`），
+故 `ω` 系列在雷达里只算 **1 条**，主条目归族 379。
 
 ### 2.2 过滤（30 秒）
 
