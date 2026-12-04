@@ -315,7 +315,7 @@
       "topic": "eth"
     },
     {
-      "bytes": 16261,
+      "bytes": 18500,
       "date": "2026-11-27",
       "docs": [
         "progress/README.md"
@@ -332,7 +332,7 @@
       "path": "radar/2026-11-27-seventh-pass.md",
       "related_cards": [],
       "repro": [],
-      "sha256": "ddbc60328addbc73fa699362ace407fbb2ebe04ad116c786b2d8becd7e2901ce",
+      "sha256": "a461472248c5cedff6573c0bfd43f6745472f046fbe3798426e5efccc5c8921f",
       "slug": "pass",
       "tags": [
         "round-log"

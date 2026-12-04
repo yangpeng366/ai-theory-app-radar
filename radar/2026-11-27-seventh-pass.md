@@ -141,9 +141,19 @@
 - **`2611.34924`（量子引力）**：四维 Lorentz 时空上真空 GR 的 background-independent 代数量子化。在有限 `G_N` 下解约束得约化相空间，构造非微扰 Hilbert 空间使可观测量代数生成 type I factor，中间态求和绝对收敛；给出 Bekenstein–Hawking 熵及其对数修正（一圈系数与 Sen 的欧氏结果一致）并导出一圈半经典爱因斯坦方程。**纯理论，无实验接口**，舆情与争议另计。
 - **`2610.18817`（凝聚态）**：石墨烯量子点内囚禁**单个任意子**；`ν=1/3`、`2/3` 观测到三倍频背散射共振，与 `e/3` 单任意子晶体管一致；`Nqp=1–5` 加能谱高度不规则且有 DMRG 互证，`Nqp=10–20` 出现规律/不规律分界，归因于任意子间吸引成分，束缚能可大到与充电能相比。
 
-### 这批里仍未核实的（不进结论）
+### 9.1 子 agent 补齐并已复核的三条（从「未核实」升级）
 
-- 有限单群分类首个完整 Lean 证明（称 Axiom，10-26）、Intern-S2 助力三维 Ghys 猜想（称 10-15 北大团队 Lean 验完四个主定理）、OpenAI 称证出全维局部光滑猜想从而拿下 Kakeya 与 Stein 限制猜想（称 Lean 已过、专家未表态）：**三条都无编号，未核实**。
-- QuTech 首个 Majorana 宇称量子比特（称 11-25 Nature）、PRD 那条「经典引力产生纠缠被压制到约 10 皮米」（称 11-20）：**无编号，未核实**。
-- 「OpenAI 10 月低阶 BSD 未评审、已有论文当前提」这条风险提醒：与仓内既有判断一致（未评审模型文稿不得当前提），但**本条本身无编号**；`2611.00517` 那类「核算别人的声称」才是可引用的形态。
+本轮用本地子 agent 分头找一手源，再逐条用独立取件复核。实测报账：`opencode`（deepseek-v4.1-flash-free，cost=0）成功且带 websearch/webfetch；`cline`（nemotron-3.5-lightning-free，cost=0）成功但慢（346 s、33 轮）；`codebuddy`（hy4free）返空答复；`codex` 超时无输出。下文每条结论都经过**我自己的取件复核**，不以子 agent 自述为准。
+
+- **有限单群分类首个完整 Lean 证明（Axiom）**：站点 `cfsg.axiommath.ai` 实取 200（标题《CFSG in Lean》，375 012 字节）；子 agent 同时给出 `github.com/AxiomMath/CFSG`（本机直连 github.com:443 不通，未验证仓库本体）。口径：约 4 310 万行 Lean，覆盖循环群 / 交代群 / Lie 型群 / 26 个 sporadic 群，2026-10-26 公开。
+  → 由「无编号」升为**有官方站点可追溯**；但 4310 万行的内核复验本机不可行，**采信程度＝相信官方站点与社区转述**，不等于已核过。
+- **OpenAI 局部光滑 → Kakeya / Stein**：第三方解读文 `2611.30274`《OpenAI's proof of the local smoothing conjecture: A harmonic analytic perspective》（2026-11-23 v1，11-24 v2）已实取命中；OpenAI 官方页 `openai.com/index/building-scientific-understanding-with-academic-communities/` 亦实取 200（标题《Working with academic communities to build scientific understanding》）。
+  → 由「无编号」升为**单源可追溯**。两处修正须记住：①「专家尚未表态」已不准，已有调和分析学者的解读文；②该解读文自述面向「不熟悉四元数 Monge–Ampère 方程」的读者，且原预印本自述限制估计只覆盖**猜想范围内部**，不等于已拿下更广的 Stein 限制猜想全部情形。
+- **「低阶 BSD」风险提醒**：术语先纠一个错——不是 *low-lying zeros*，原物是 **low Selmer corank**（低 Selmer 余秩）。物证链已闭合：`openai/math` 的 `preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-3-2026/` 为未评审模型文稿；`2610.09370`（2026-10-07）摘要明写 *“Assuming the low-corank Birch–Swinnerton-Dyer statement announced in the October 2026 OpenAI mathematics release, we deduce equality of the analytic and algebraic ranks …”*。
+  → 「未评审模型文稿被当假设往下推」从风险提醒升为**有实例、有编号**；这条比「BSD 被证明」重要得多：它示范了这类文稿的传染路径。
+
+### 9.2 仍然未核实的（不进结论）
+
+- Intern-S2 助力三维 Ghys 猜想（称 10-15 北大团队 Lean 验完四个主定理）：子 agent 多路检索（arXiv、主流学术库、新闻）**未命中任何一手来源**，记为「查无实据」——比「无编号」更强的一步否定。
+- QuTech 首个 Majorana 宇称量子比特（称 11-25 Nature）、PRD 那条「经典引力产生纠缠被压制到约 10 皮米」（称 11-20）：**仍无编号，未核实**。
 - 与仓内既有记录对得上的部分：`openai/math` 10-06 首版 722 篇、10-07 撤回 3 篇并修订 14 篇 —— 见 `progress/README.md` 2026-10-29 条，**此前已核过**，不是新证据。
