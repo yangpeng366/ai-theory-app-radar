@@ -177,3 +177,55 @@ theorem nonscalar_gates_at_least (F : Type*) [Field F] (n : ℕ) (hn : 2 ≤ n)
 2. 逐 `Comparable` 复核 G-02 的率：看 `VPVNP` 的证明模块里是否已有 `(log n)^{1/12}` 的痕迹，避免把「缺率」误记成「缺结论」。
 3. 把 5.3 的第 2 条规则套到其余重叠族（191/266 之类已有「一结论多族号」的候选），看是否还有第二处需要标 `superseded-by`。
 4. 不动 `monitor-upstream.py` 的族号抽取（上一轮已记 C6），本轮不重复。
+
+---
+
+## 附 A · 跨族共管普查（2026-12-05 复核轮补记）
+
+本卡 §5.3 的口径是**族级**的（哪条结论归谁）。附 A 给的是**手册级**的落地：哪几篇稿件、哪几个 Comparator 挑战文件被多个族共用，以及重复引用里有多少其实是「同一份文档内部重复引用」，根本不是跨族重复。
+普查范围：上游 `openai/math` @ `3344da5` 的全部 **248** 个 `lean/docs/*.md`（有形式化 scope 文档的族）。工具：[`repro/family379-gap/dedup-census.py`](../repro/family379-gap/README.md)。
+
+| 键 | 引用数（表格行） | 去重后 | 重复 | 其中跨族 | 其中同文档内重复 |
+|---|---|---|---|---|---|
+| 稿件（preprint 目录） | 358 | **354** | 4 | **4** | 0 |
+| 语句（Comparator 挑战文件） | 463 | **424** | 39 | **5** | 34 |
+
+**关键区分**：39 处「语句重复」里只有 **5 处是跨族共用**，其余 34 处是**同一份 scope 文档内多行指向同一个挑战文件**——例如 `docs/379.md` 用 `MatrixExponent.lean` 的三行区间分别承载方指数、对偶指数、矩形指数三条陈述。若不做这个区分，会把「一张表里的三行」误算成「三个族重复」。
+
+**族 379 的共管面（手册级）**：
+
+| 共管族 | 共用稿件 | 共用挑战文件 | 读法 |
+|---|---|---|---|
+| **107** | `The-matrix-multiplication-exponent-is-nine-fourths-…`、`Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-…` | `MatrixExponent` | 族 107 题名是「exponent **at most** 9/4」（上界），族 379 是「exponent **is** nine fourths」（上下界齐）：**同键不同强度**，归并时按 §5.3 第 2 条判蕴含，但旧族的独有子结论要留 |
+| **109** | `The-logarithmic-exponent-of-integer-multiplication-on-tapes-…` | `MultitapeWeakETH`、`NearSquareRootMultiplication` | 族 109 原为「Integer multiplication below n log n」，族 379 把它推进到 `(log n)^{1/2+o(1)}` 与 Weak ETH 下的下界 |
+| **130** | `The-logarithmic-exponent-of-finite-Fourier-transforms-…` | `ExactFourier`、`UniformFourier` | 族 130 原为「Exact Fourier transforms below n log n」，族 379 推进到 `(log n)^{1/2+o(1)}` |
+| **379 自有** | `Paths-trees-and-grids-separate-Valiants-hierarchy-…`、`Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-…`、`An-exponential-bound-for-sunflowers-…` | `ArithmeticHierarchy`、`VPVNP`、`Sunflower` | 净新增 3 稿 3 键 |
+
+即：族 379 的 7 篇稿件 = 自有 3 + 与 107 共管 2 + 与 109 共管 1 + 与 130 共管 1；8 个挑战键 = 自有 3 + 共管 5。**§5.3 的口径因此不止适用于 107 一对**，而应写成「凡共用 scope 文档所列挑战文件的两族，按结论归并」。
+
+## 附 B · 论文侧锚点补到页级（独立复核 G-06）
+
+本卡 §4.1 的论文侧引文来自 `CONTENTS.md`（手稿段）。附 B 用另一条通路复核：**取 `paper.pdf` 本体**（111 页，sha256 `ddde9ab7…`，同一钉版），逐页抽文定位。工具：[`repro/family379-gap/find-claim.py`](../repro/family379-gap/README.md)。
+
+| 锚点 | 页 | 原文（抽文） |
+|---|---|---|
+| 摘要（非取整式） | p.1 | “For each n ≥2, a formal arithmetic circuit multiplying two n × n matrices needs at least n^9/4/2 multiplication or division gates.” |
+| 摘要（取整式） | p.1 | “…requires at least ⌈n^9/4/2⌉ multiplication or division gates, **even if linear operations are free**.” |
+| Theorem 1.1 | p.1 | “Over every field F, the exponent of square matrix multiplication is ω_F = 9/4. Here ω_F is the infimum of the real numbers s for which two n × n matrices can be multiplied in O_{F,s}(n^s) scalar operations.” |
+| Corollary 1.2 | p.2 | “For every n ≥2 and every field F, the geometric border rank of T_n is at least n^9/4 … Every formal arithmetic circuit over F for this product has at least ⌈n^9/4/2⌉ nonscalar multiplication or division gates. In particular, an exact bilinear algorithm at side n uses at least ⌈n^9/4⌉ products. The factor of two for general circuits comes from extracting the bilinear part of a gate.” |
+| Lemma 2.4 | p.2（引用于 p.9） | 一个乘/除门至多引入两个线性型乘积；p.9 “gives the claimed lower bound of ⌈n^9/4/2⌉ on the number of gates” |
+
+**与 G-06 结论一致**：论文侧的链条确为「Lemma 2.4（门 ≥ ½·秩）+ 秩 ≥ n^9/4（逐点）⇒ ⌈n^9/4/2⌉」。附 B 另补两点原文级依据：
+
+1. **量词层的落差**：论文的 ω_F 与 Lean 的 `formalOmega` 是**同一种** ε-余量定义（Lemma：`∀ε>0 ∃C ∀N ≥1 ∃P, cost(P) ≤ C·N^{τ+ε}`，取下确界）——所以 Theorem 1.1 本身是**真对上了**；但 Corollary 1.2 是「∀n ≥ 2 的精确整数界」，**ε-余量的指数陈述推不出**它。差距不在「指数算错」，而在「逐点常数没有形式化」。
+2. **计门口径**：论文的 Corollary 1.2 明写「nonscalar multiplication or division gates」且线性运算免费；而 `Gate.cost` 把 add/sub/mul 一律记 1（`find-claim.py` 实测），故 `cost` 是**总门数**。方向上「总门数下界 ⇒ 乘/除门数下界」可用，但 Lean 侧既无「只数乘/除」的口径，也无逐点常数。
+
+另有一条口径差值得记：论文 p.1 摘要写 `n^9/4/2`，p.1 正文与 `lean/docs/379.md` 写 `⌈n^9/4/2⌉`；n 为奇数时 `n^9/4` 非整数，加取整才可作门数——与本卡 §4.1 的判断一致。
+
+## 附 C · 本轮修掉的一个平台坑（G4 在 Windows 恒红）
+
+**症状**：本卡发布后，在 Windows 工作区跑 `pytest repro/family379-gap` 必红——`G4: ArithmeticHierarchy.lean sha256; … bytes`，8 个文件全红；而 GitHub CI（Linux）全绿。
+
+**原因**：`core.autocrlf=true` 时 Windows 检出是 CRLF、Linux 检出是 LF；`check_manifest` 直接哈希**检出字节**并比 `os.path.getsize`，与 manifest 里上游的 LF 字节逐一对不上。与仓内 `radar/index.json` 踩过的坑同型（commit `33a5f47`：hash the card's text, not the checkout's bytes）。
+
+**对策**：`G4` 改为先做 CRLF/CR → LF 归一，再取归一后的文本算 sha256 与字节数；新增 `normalized_bytes()`，并在本附注留此条，供下次换机复现时省一轮排查。

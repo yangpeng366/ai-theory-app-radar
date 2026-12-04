@@ -61,3 +61,33 @@ G3 after mutation: FAIL (expected)
 - **PASS 的含义有限**：它说「文本与算术跟表对得上」，不说上游定理为真，也不说 Lean 侧无证明——证明体在 `lean/OAI/**`，本轮未取。
 - **G-02/G-03/G-04 的率**只按取件文本判定；若证明模块里已有对应率，结论要改，改法是更新 `data/gaps.json` 的 `status`，不动检查器。
 - `3n²−o(n²)` 秩下界是外部文献输入，`G7` 只用它做对照，不验证它。
+
+---
+
+## 2026-12-05 复核轮增补
+
+### 新增两个工具
+
+| 文件 | 用途 |
+|---|---|
+| `dedup-census.py` | **全库去重普查**：拉（或复用）上游全部 248 个 `lean/docs/*.md`，在两个键（稿件 preprint 目录 / 语句 Comparator 挑战文件）上统计引用数、去重数与重复结构，并打印每一处重复的共管文档；`--self-demo` 在内存里植入一个重复以证明普查能发现它 |
+| `find-claim.py` | **论文侧页级锚点**：取 `paper.pdf` 本体（111 页）与稿件 README，逐页抽文定位 `⌈n^9/4/2⌉` 的四处出现（摘要 p.1、Theorem 1.1 p.1、Corollary 1.2 p.2、Lemma 2.4 p.2/p.9），并重核 Lean 侧：挑战文件恰 3 条指数陈述、`Gate.cost` 对加减乘一律记 1、唯一的 `⌈` 是线维取整函数 |
+| `test_dedup_census.py` | 离线 pytest（5 例）：跨文档重复、同文档内重复行、无重复、语句键计数、自检路径 |
+
+```bash
+python repro/family379-gap/dedup-census.py --docs-dir ./docs    # 普查（离线，复用已下的 scope 文档）
+python repro/family379-gap/dedup-census.py --self-demo          # 证明普查能发现重复
+python repro/family379-gap/find-claim.py --out $env:TEMP\f379  # 论文侧页级锚点
+```
+
+### 修掉一个平台坑：`G4` 在 Windows 恒红
+
+**症状**：本包发布后，Windows 工作区跑 `pytest repro/family379-gap` 必红，`G4` 把 8 个源文件全判为「sha256/bytes 不符」；Linux 的 CI 全绿。
+
+**原因**：`core.autocrlf=true` 时 Windows 检出是 CRLF、Linux 检出是 LF；`check_manifest` 哈希的是**检出字节**、比的是 `os.path.getsize`，而 manifest 记的是上游 LF 字节。与 `radar/index.json` 当初同型（commit `33a5f47`）。
+
+**对策**：`G4` 改为先做 CRLF/CR → LF 归一，再取归一后的文本算 sha256 与字节数（新增 `normalized_bytes()`）。改完 Windows 与 Linux 同绿。
+
+### 另一个坑：pytest 文件名必须全仓唯一
+
+CI 一行跑两个包（`pytest repro/family378-subexpsat repro/family379-gap`），而本包原名 `test_check_gap.py` 与 family378 包的同名文件撞名：包内无 `__init__.py` 时 pytest 按 basename 认模块，收集阶段就报 `import file mismatch`（远端 `cb36cb9` 的 offline self-test 就是因此红）。本包已改名为 `test_family379_gap.py`；**以后新增测试文件，basename 须全仓唯一**。

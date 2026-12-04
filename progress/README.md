@@ -2,6 +2,18 @@
 
 按时间倒序追加。每轮最少写：做了什么、证据、下一步。
 
+## 2026-12-05 · 复核轮：族 379 跨族共管普查 + 论文侧页级锚点 + G4 平台坑修
+
+- 触发与校准：飞书「下一步」仍指族 379 逐条表，但本地 HEAD 停在 `f02b42b`，而 `origin/main` 已有 `cb36cb9`（11-29）——该交付**已上远端**。故本轮不作重复交付，改为增量（先拉远端对齐，避免重做）
+- 全库去重普查（新 `repro/family379-gap/dedup-census.py`）：248 个 `lean/docs/*.md`，稿件键 358→354（4 处重复全为跨族）、语句键 463→424（39 处重复中**仅 5 处跨族**，34 处是同文档内多行引同一挑战文件）
+- 族 379 共管面：7 稿 = 自有 3 + 107 共管 2 + 109 共管 1 + 130 共管 1；8 个挑战键 = 自有 3 + 共管 5 ⇒ 去重口径不止适用于 107 一对
+- 论文侧页级锚点（新 `repro/family379-gap/find-claim.py`）：`paper.pdf` 111 页实取，⌈n^9/4/2⌉ 见摘要 p.1、Theorem 1.1 p.1、Corollary 1.2 p.2、Lemma 2.4 p.2/p.9；与 G-06 结论一致
+- 修平台坑：`G4` 因 `core.autocrlf` 在 Windows 恒红（哈希了检出字节）⇒ 改为 CRLF→LF 归一后再取 sha256/字节数（同 `33a5f47` 之法）
+- 承前轮未落盘工作：第七轮卡 9.1/9.2 子 agent 复核补记一并入仓
+- 证据：`pytest repro/family378-subexpsat repro/family379-gap` 53 passed；`check-gap.py` 12/12 PASS（Windows 亦全绿）；`dedup-census.py --self-demo` DETECTED；`find-claim.py` all anchors located
+- 产出：`progress/2026-12-05-round.md`、`radar/2026-11-29-family379-formalization-gap.md` 附 A/B/C、`repro/family379-gap/{dedup-census,find-claim}.py` + `test_dedup_census.py`
+- 边界：普查只覆盖 248 个 scope 文档；未取 `lean/OAI/**` 证明体；未编译 Lean
+
 ## 2026-11-29 · 族 379 形式化差距逐条表 + 先落 ⌈n^{9/4}/2⌉ + 定 107/379 去重口径
 
 - 取件：8 个 `lean/ComparatorChallenges/*.lean` 实取（`ref_sha=3344da5`，字节+sha256 落 manifest），`CONTENTS.md` 哈希与 11-28 快照一致

@@ -377,13 +377,15 @@
       "topic": "eighth"
     },
     {
-      "bytes": 13120,
+      "bytes": 19424,
       "date": "2026-11-29",
       "docs": [
         "docs/pipeline.md"
       ],
       "families": [
         107,
+        109,
+        130,
         379
       ],
       "id": "2026-11-29-family379-formalization-gap",
@@ -398,9 +400,11 @@
       "related_cards": [],
       "repro": [
         "repro/family379-gap",
-        "repro/family379-gap/README.md"
+        "repro/family379-gap/README.md",
+        "repro/family379-gap/dedup-census.py",
+        "repro/family379-gap/find-claim.py"
       ],
-      "sha256": "fae2c11d13bf97fe3e4b7407282a144ae1e5dc51b790b81e8f4b075db2c74e4c",
+      "sha256": "d25bbaa575aab122eb60a37df7dca3cadd26288ff7826b7d328b8dbc82576a8d",
       "slug": "formalization-gap",
       "tags": [
         "formalization-gap"

@@ -69,6 +69,20 @@ def sha256(path):
         return hashlib.sha256(handle.read()).hexdigest()
 
 
+def normalized_bytes(path):
+    """The file as upstream served it, whatever the checkout did to the line endings.
+
+    With `core.autocrlf=true` a Windows checkout holds CRLF while the upstream bytes
+    (and the manifest) are LF.  Hashing the checkout's raw bytes therefore fails on
+    Windows while passing on Linux -- the same trap the radar index already hit
+    (see commit "hash the card's text, not the checkout's bytes").  Normalising the
+    text to LF first makes the comparison platform-independent.
+    """
+    with open(path, "rb") as handle:
+        data = handle.read()
+    return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
+
 def load_data():
     return {
         "doc": read(DOC379),
@@ -164,9 +178,10 @@ def check_manifest(data):
     bad = []
     for name in on_disk:
         path = os.path.join(COMPARATOR, name)
-        if sha256(path) != listed[name]["sha256"]:
+        payload = normalized_bytes(path)
+        if hashlib.sha256(payload).hexdigest() != listed[name]["sha256"]:
             bad.append(name + " sha256")
-        if os.path.getsize(path) != listed[name]["bytes"]:
+        if len(payload) != listed[name]["bytes"]:
             bad.append(name + " bytes")
     if bad:
         return False, "; ".join(bad)
