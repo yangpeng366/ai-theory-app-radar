@@ -1,0 +1,303 @@
+{
+  "schema": "ai-theory-app-radar/conclusion-index",
+  "schema_version": 1,
+  "upstream": {
+    "repo": "openai/math",
+    "ref_sha": "3344da59991ed94f9ba711217b29c1d760badfa6",
+    "ref_sha_date": "2026-11-25T00:18:47Z",
+    "scope_docs": "repro/family379-gap/evidence/scope",
+    "comparator_sources": "repro/family379-gap/comparator"
+  },
+  "rule": {
+    "unit": "计数单位是结论（一条断言），不是族号",
+    "criterion": "两族共用同一 scope 文档所列的 Comparator 挑战文件（且行号区间相同）即共管；共管即按结论归并",
+    "primary": "主条目取最新且陈述最强的一族；旧族保留未被蕴含的独有子结论，标 superseded-by",
+    "evidence_not_inherited": true,
+    "written_in": "docs/pipeline.md 2.1.1",
+    "derivation": "repro/family379-gap/derive-conclusion-index.py",
+    "gate": "tools/check_conclusion_index.py"
+  },
+  "entries": [
+    {
+      "id": "matrix-multiplication-exponent",
+      "statement": "方形矩阵乘法指数 ω(F;1,1,1)=9/4、对偶指数 α(F)=1/2、矩形指数公式（over every field）",
+      "claimant_family": "379",
+      "implied_families": ["107"],
+      "counted_as": 1,
+      "evidence_level": "陈述面：三个 Comparator 锚点均为 theorem … := by sorry，未编译；论文侧页级锚点见 radar/2026-11-29-family379-formalization-gap.md 附 B",
+      "anchors": [
+        {"file": "MatrixExponent.lean", "start": 106, "end": 107, "decls": ["square_exponent"]},
+        {"file": "MatrixExponent.lean", "start": 110, "end": 118, "decls": ["dual_exponent"]},
+        {"file": "MatrixExponent.lean", "start": 121, "end": 131, "decls": ["rectangular_exponent"]}
+      ],
+      "shared_manuscripts": [
+        "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+        "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026"
+      ],
+      "implication": {
+        "basis": "same-statement",
+        "scope_text_coverage": 0.982456,
+        "reverse_scope_text_coverage": 0.067146,
+        "note": "107 与 379 引用同一 Comparator 锚点（MatrixExponent.lean#L106-L107 / #L110-L118 / #L121-L131）。107 的 scope 文本被 379 的矩阵小节覆盖 0.982456，差额来自 379 多写的 ω_MM 别名与「允许除法不改变指数」一段；反向覆盖率 0.067146，说明 107 的措辞不是 379 的子集，故主张族为 379、被蕴含族为 107。"
+      },
+      "merged_sub_conclusions": [
+        {
+          "text": "ω ≤ 9/4 over ℂ（族 107 CONTENTS.md 的表述）",
+          "source": "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026",
+          "numeric_check": "G9",
+          "note": "107 的 scope 文档已更新为 ω=9/4 over every field，CONTENTS 的「over ℂ」是更早的措辞"
+        },
+        {
+          "text": "ω < 2.258（除有限多正特征）",
+          "source": "Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026",
+          "numeric_check": "G9",
+          "note": "2.25 < 2.258，被 379 的 ω=9/4 蕴含"
+        },
+        {
+          "text": "内维 a > 0.465（特征 0）给出 n^{2+o(1)} 矩形乘法",
+          "source": "Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026",
+          "numeric_check": "G9",
+          "note": "按稿件题名（Rectangular Bounds）归属；α(F)=1/2 且 ω(1,1,1/2)=2 恰成立，被 379 蕴含"
+        },
+        {
+          "text": "ω < 2.371054886006746（over every fixed field）",
+          "source": "Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026",
+          "numeric_check": "G9",
+          "note": "2.25 < 2.371054886006746，被 379 的 ω=9/4 蕴含"
+        },
+        {
+          "text": "ω(1,0.709,1) < 2.092",
+          "source": null,
+          "numeric_check": "G9",
+          "note": "数值取自 G9 的公式复算（2.0616093088857546 < 2.092）；族 107 的哪一篇稿给出 2.092 未在 CONTENTS 摘录中分离，故 source 留空"
+        }
+      ],
+      "implied_manuscript_accounting": [
+        {
+          "manuscript": "Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026",
+          "disposition": "merged",
+          "note": "该稿的 ω<2.258 与矩形内维界被 379 的 ω=9/4 与矩形指数公式蕴含（G9）"
+        },
+        {
+          "manuscript": "Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026",
+          "disposition": "merged",
+          "note": "该稿的 over-every-fixed-field 界被 379 的 ω=9/4 蕴含（G9）"
+        }
+      ],
+      "boundary": "蕴含是陈述层面的：前提是族 379 的陈述成立。本仓未编译 Lean、未跑 Comparator；论文侧证据另见卡片附 B（page.pdf 页级锚点）。"
+    },
+    {
+      "id": "integer-multiplication-on-tapes",
+      "statement": "固定多带图灵机精确整数乘法：一致上界 n(log n)^{1/2+o(1)}、早期 n·(log n)^{1-2^-182} 上界、Weak ETH 下界 Ω(n√log n)、对数指数下确界 1/2（是否可达仍开放）",
+      "claimant_family": "379",
+      "implied_families": ["109"],
+      "counted_as": 1,
+      "evidence_level": "陈述面：四个 Comparator 锚点均为 theorem … := by sorry，未编译",
+      "anchors": [
+        {"file": "NearSquareRootMultiplication.lean", "start": 105, "end": 123, "decls": ["uniformIntegerMultiplication"]},
+        {"file": "NearSquareRootMultiplication.lean", "start": 130, "end": 151, "decls": ["sub_nlogn_integer_multiplication"]},
+        {"file": "MultitapeWeakETH.lean", "start": 371, "end": 382, "decls": ["main_of_weakETH"]},
+        {"file": "MultitapeWeakETH.lean", "start": 387, "end": 401, "decls": ["optimal_exponent_of_weakETH"]}
+      ],
+      "shared_manuscripts": [
+        "The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026"
+      ],
+      "implication": {
+        "basis": "same-statement",
+        "scope_text_coverage": 1.0,
+        "reverse_scope_text_coverage": 0.177458,
+        "note": "109 与 379 引用完全相同的四个锚点；109 的 scope 文本被 379 的「Integer multiplication on tapes」小节逐段覆盖（1.0），反向覆盖率 0.177458。两族都写明「attainment at r=1/2 开放」，故无强度差可判。"
+      },
+      "merged_sub_conclusions": [],
+      "implied_manuscript_accounting": [
+        {
+          "manuscript": "Integer-multiplication-below-n-log-n-September-23-2026",
+          "disposition": "covered-by-shared-anchor",
+          "note": "该旧稿的 n log n 以下界，其形式化陈述就是共享锚点 NearSquareRootMultiplication.lean#L130-L151（锚点标签「Earlier deterministic upper bound / below the logarithmic overhead」），379 以 2026-11 新稿重述同一陈述，故不另计一条"
+        }
+      ],
+      "boundary": "「下确界 1/2 且可达性开放」是上游陈述面的话；本仓未编译 Lean，也未验证随机化/非确定情形的那三条外延陈述。"
+    },
+    {
+      "id": "fourier-transform-circuits",
+      "statement": "有限阿贝尔群上的正/逆 Fourier 变换：每路 Ω(n√log n) 线性门下界与 O_ε(n(log n)^{1/2+ε}) 电路上界；J 路批量按 J 缩放；精确 DFT 的逐次幂节省与一致幂节省算法",
+      "claimant_family": "379",
+      "implied_families": ["130"],
+      "counted_as": 1,
+      "evidence_level": "陈述面：四个 Comparator 锚点均为 theorem … := by sorry，未编译",
+      "anchors": [
+        {"file": "ExactFourier.lean", "start": 51, "end": 57, "decls": ["main_theorem"]},
+        {"file": "ExactFourier.lean", "start": 232, "end": 245, "decls": ["fourierComplexity"]},
+        {"file": "ExactFourier.lean", "start": 294, "end": 310, "decls": ["batchedFourierComplexity"]},
+        {"file": "UniformFourier.lean", "start": 317, "end": 330, "decls": ["transform_main", "convolution_main"]}
+      ],
+      "shared_manuscripts": [
+        "The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026"
+      ],
+      "implication": {
+        "basis": "same-statement",
+        "scope_text_coverage": 1.0,
+        "reverse_scope_text_coverage": 0.145084,
+        "note": "130 与 379 引用完全相同的四个锚点；130 的 scope 文本两段被 379 的「Finite Fourier transforms」小节逐段覆盖（1.0），反向覆盖率 0.145084——379 另有一段独有的结论，见 formal-polynomial-multiplication 条。"
+      },
+      "merged_sub_conclusions": [],
+      "implied_manuscript_accounting": [
+        {
+          "manuscript": "Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026",
+          "disposition": "covered-by-shared-anchor",
+          "note": "该稿的有限张量节省与精确 Fourier 电路，其形式化陈述即共享锚点 ExactFourier.lean#L51-L57（逐次幂节省），379 以 2026-11 新稿重述"
+        },
+        {
+          "manuscript": "An-explicit-power-saving-for-the-exact-discrete-Fourier-transform-September-25-2026",
+          "disposition": "covered-by-shared-anchor",
+          "note": "该稿的显式幂节省，其形式化陈述即共享锚点 UniformFourier.lean#L317-L330（DFTGoal/ConvGoal 与 TimeBounds）"
+        }
+      ],
+      "boundary": "论文侧更强下界（对 J≥1 独立乘积的 Ω(Jn√log n)）在上游被明记为「remains unformalized」，不在本条计数内。"
+    },
+    {
+      "id": "valiant-arithmetic-hierarchy",
+      "statement": "算术层级四类严格分离：VF ⊊ VBP ⊊ VP ⊊ VNP（over every field）",
+      "claimant_family": "379",
+      "implied_families": [],
+      "counted_as": 1,
+      "evidence_level": "陈述面：Comparator 锚点为 theorem … := by sorry，未编译",
+      "anchors": [
+        {"file": "ArithmeticHierarchy.lean", "start": 209, "end": 211, "decls": ["strict_inclusions"]}
+      ],
+      "shared_manuscripts": [],
+      "implication": {
+        "basis": "family-exclusive",
+        "scope_text_coverage": null,
+        "reverse_scope_text_coverage": null,
+        "note": "379 自有结论，无共管族。"
+      },
+      "merged_sub_conclusions": [],
+      "implied_manuscript_accounting": [],
+      "boundary": "上游在 379 的 scope 文本中明记：方格族的 n^{Ω((log n)^{1/12})} 显式下界仍未形式化。"
+    },
+    {
+      "id": "vp-vnp-separation",
+      "statement": "精确 VP 与 VNP 在每个域上严格分离（n×n 方格的状态和见证）",
+      "claimant_family": "379",
+      "implied_families": [],
+      "counted_as": 1,
+      "evidence_level": "陈述面：Comparator 锚点为 theorem … := by sorry，未编译",
+      "anchors": [
+        {"file": "VPVNP.lean", "start": 51, "end": 54, "decls": ["vp_ne_vnp"]}
+      ],
+      "shared_manuscripts": [],
+      "implication": {
+        "basis": "family-exclusive",
+        "scope_text_coverage": null,
+        "reverse_scope_text_coverage": null,
+        "note": "379 自有结论，无共管族。"
+      },
+      "merged_sub_conclusions": [],
+      "implied_manuscript_accounting": [],
+      "boundary": "状态和见证的规模界（n^{Ω((log n)^{1/12})}）在上游被明记为仍未形式化。"
+    },
+    {
+      "id": "sunflower-bound",
+      "statement": "固定 r≥3 时，超过 C_r^k 个 k 元集必含 r 瓣 sunflower",
+      "claimant_family": "379",
+      "implied_families": [],
+      "counted_as": 1,
+      "evidence_level": "陈述面：Comparator 锚点为 theorem … := by sorry，未编译",
+      "anchors": [
+        {"file": "Sunflower.lean", "start": 13, "end": 17, "decls": ["erdosRadoSunflower"]}
+      ],
+      "shared_manuscripts": [],
+      "implication": {
+        "basis": "family-exclusive",
+        "scope_text_coverage": null,
+        "reverse_scope_text_coverage": null,
+        "note": "379 自有结论，无共管族。"
+      },
+      "merged_sub_conclusions": [],
+      "implied_manuscript_accounting": [],
+      "boundary": "论文侧更强的阈值 B_r^k（log B_r=O((log r)^4 (log log 2r)^{5/2})）在上游被明记为仍未形式化。"
+    },
+    {
+      "id": "formal-polynomial-multiplication",
+      "statement": "形式多项式乘法存在 O_ε(n(1+log n)^{1/2+ε}) 上界（整数系数电路特化到每个域）",
+      "claimant_family": "379",
+      "implied_families": [],
+      "counted_as": 1,
+      "evidence_level": "仅 scope 文本：379 的 Comparator links 表未给该条对应锚点",
+      "anchors": [],
+      "anchor_status": "scope-text-only",
+      "shared_manuscripts": [],
+      "implication": {
+        "basis": "family-exclusive",
+        "scope_text_coverage": null,
+        "reverse_scope_text_coverage": null,
+        "note": "379 自有结论，且只出现在 379 的 scope 文本中（130 的 scope 文本没有这一段）。"
+      },
+      "merged_sub_conclusions": [],
+      "implied_manuscript_accounting": [],
+      "boundary": "无 Comparator 锚点 ⇒ 本条只有自然语言证据，不可作 Lean 侧复核。"
+    }
+  ],
+  "overlap": {
+    "families": ["107", "109", "130", "379"],
+    "pairs": [
+      {
+        "claimant": "379",
+        "implied": "107",
+        "shared_anchors": [
+          {"file": "MatrixExponent.lean", "start": 106, "end": 107},
+          {"file": "MatrixExponent.lean", "start": 110, "end": 118},
+          {"file": "MatrixExponent.lean", "start": 121, "end": 131}
+        ],
+        "shared_manuscripts": [
+          "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+          "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026"
+        ],
+        "implied_only_manuscripts": [
+          "Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026",
+          "Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026"
+        ],
+        "scope_text_coverage": 0.982456,
+        "reverse_scope_text_coverage": 0.067146
+      },
+      {
+        "claimant": "379",
+        "implied": "109",
+        "shared_anchors": [
+          {"file": "MultitapeWeakETH.lean", "start": 371, "end": 382},
+          {"file": "MultitapeWeakETH.lean", "start": 387, "end": 401},
+          {"file": "NearSquareRootMultiplication.lean", "start": 105, "end": 123},
+          {"file": "NearSquareRootMultiplication.lean", "start": 130, "end": 151}
+        ],
+        "shared_manuscripts": [
+          "The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026"
+        ],
+        "implied_only_manuscripts": [
+          "Integer-multiplication-below-n-log-n-September-23-2026"
+        ],
+        "scope_text_coverage": 1.0,
+        "reverse_scope_text_coverage": 0.177458
+      },
+      {
+        "claimant": "379",
+        "implied": "130",
+        "shared_anchors": [
+          {"file": "ExactFourier.lean", "start": 51, "end": 57},
+          {"file": "ExactFourier.lean", "start": 232, "end": 245},
+          {"file": "ExactFourier.lean", "start": 294, "end": 310},
+          {"file": "UniformFourier.lean", "start": 317, "end": 330}
+        ],
+        "shared_manuscripts": [
+          "The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026"
+        ],
+        "implied_only_manuscripts": [
+          "An-explicit-power-saving-for-the-exact-discrete-Fourier-transform-September-25-2026",
+          "Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026"
+        ],
+        "scope_text_coverage": 1.0,
+        "reverse_scope_text_coverage": 0.145084
+      }
+    ]
+  }
+}

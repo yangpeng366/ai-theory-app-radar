@@ -129,7 +129,7 @@ theorem nonscalar_gates_at_least (F : Type*) [Field F] (n : ℕ) (hn : 2 ≤ n)
 
 ---
 
-## 五、计数口径（族 107 / 379）
+## 五、计数口径（族 107 / 109 / 130 / 379）
 
 ### 5.1 两条族级陈述
 
@@ -157,6 +157,9 @@ theorem nonscalar_gates_at_least (F : Type*) [Field F] (n : ℕ) (hn : 2 ≤ n)
 3. **证据等级不继承**：107 是已发表论文的界，379 目前只有「陈述 + `sorry`」；合并计数时每条结论挂自己的证据等级，主条目**不**借用旧族的证据强度。
 
 结论：`ω` 系列在雷达里**只算 1 条**，不再是「107 一条 + 379 一条」两条。
+
+（2026-12-07 巡检轮扩面：本节原只写 107/379 一对，现按附 D 的共管判据扩到 107/109/130 三对，
+并落成机器可读索引 [`radar/conclusion-index.json`](../radar/conclusion-index.json)；`docs/pipeline.md` 2.1.1 增第 4 条。）
 
 ---
 
@@ -229,3 +232,27 @@ theorem nonscalar_gates_at_least (F : Type*) [Field F] (n : ℕ) (hn : 2 ≤ n)
 **原因**：`core.autocrlf=true` 时 Windows 检出是 CRLF、Linux 检出是 LF；`check_manifest` 直接哈希**检出字节**并比 `os.path.getsize`，与 manifest 里上游的 LF 字节逐一对不上。与仓内 `radar/index.json` 踩过的坑同型（commit `33a5f47`：hash the card's text, not the checkout's bytes）。
 
 **对策**：`G4` 改为先做 CRLF/CR → LF 归一，再取归一后的文本算 sha256 与字节数；新增 `normalized_bytes()`，并在本附注留此条，供下次换机复现时省一轮排查。
+
+## 附 D · 共管面升级为「族→结论→主张族→被蕴含族」机器可读索引（2026-12-07 巡检轮）
+
+附 A 是**普查读数**（哪些族共用哪些稿件与挑战文件），本附注把它落成**可复跑的门禁**：口径从「107 一对」扩到 109/130，并给出可判红的判据。
+
+**一、钉版证据（新）**。`repro/family379-gap/evidence/scope/{107,109,130,379}.md` —— 上游 `openai/math` @ `3344da5`（2026-11-25）的四份 scope 文档，
+由 `repro/family379-gap/fetch-scope-docs.py` 按 40 位 sha 取件并记 sha256（`--check` 离线复核，不触网）。附 A 当时读的是 `CONTENTS.md` 的族级描述，本附注读的是**族自己的 scope 文档**。
+
+**二、一条新读数：共管已是「同一 Lean 陈述」级**。在钉版 sha 上，107/109/130 的 scope 文档都已被上游更新到 2026-11 的新稿，
+它们与 379 引用**完全相同**的 Comparator 锚点：107 共用 `MatrixExponent.lean` 的 3 个区间、109 共用 `NearSquareRootMultiplication.lean` 与 `MultitapeWeakETH.lean` 的 4 个区间、
+130 共用 `ExactFourier.lean`（3）与 `UniformFourier.lean`（1）共 4 个区间。即附 A 的「同键不同强度」在钉版上已变成**同一个 `theorem … := by sorry` 被两族共用**。
+措辞层面用 token 覆盖率判定（`derive-conclusion-index.py`）：107 的 scope 文本被 379 的矩阵小节保留 0.982456（差额是 379 多写的 `ω_MM` 别名与「允许除法不改变指数」一段），
+109 与 130 各为 1.0（逐段原样）；反向覆盖率 0.067 / 0.177 / 0.145 远低于 0.95 ⇒ 蕴含方向由文本定，不是由族号先后定。
+
+**三、机器可读索引**。[`radar/conclusion-index.json`](../radar/conclusion-index.json)：7 条结论，每条给「主张族 / 被蕴含族 / 共用锚点 / 共用稿件 /
+被蕴含族的独有稿件处置 / 判据 / 证据等级 / 边界声明」，并附 `overlap` 快照（派生值）。门禁 `tools/check_conclusion_index.py` 离线校验九件事：
+证据钉版未漂、锚点确为 `sorry` 陈述面、共管双方引同一区间、主张族语料覆盖率 ≥ 0.95 且反向 < 0.95、主张族全部锚点恰被一条结论认领且不重复、
+旧族独有稿件逐条有处置、归并子结论挂得上稿件且有数值复核、快照与重新派生一致。`--self-demo` 六种改坏方式（抢锚点、伪覆盖率、双重认领、漏处置、重复计数、
+反向蕴含）全部判红。
+
+**四、口径落定**。`docs/pipeline.md` 2.1.1 增第 4 条共管判据（共用同一 scope 文档所列挑战文件且行号区间相同即共管），并把适用面从 107 一对扩到 107/109/130。
+107 的独有子结论仍按 §5.2 的 `G9` 逐条数值复核保留（`ω<2.258`、`ω<2.371054886006746`、`α>0.465`、`ω(1,0.709,1)<2.092`），不因共管而消失。
+
+**边界**：本附注只做**陈述面**的归并，未编译 Lean、未读 `paper.pdf`；共管判据依赖上游 scope 文档的写法，上游改写措辞即需重取（`fetch-scope-docs.py` 与门禁会判红）。

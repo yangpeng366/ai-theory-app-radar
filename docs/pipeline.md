@@ -61,18 +61,27 @@ AI 数学产出速度已超过人类审稿速度。跟进重点不是追每一�
 - 控制与物理：Lyapunov / region of attraction / Vlasov–Maxwell / Heisenberg
 - 工程算法：matrix multiplication / edit distance / bin packing / sparsest cut
 
-### 2.1.1 计数口径（族 107 / 379）
+### 2.1.1 计数口径（族 107 / 109 / 130 / 379）
 
 同一结论被多个族号背书时，避免「一次结果记两次」的规则（2026-11-29 定，首个适用对象是 `ω=9/4`）：
 
 1. **计数单位是「结论」不是「族」**。同一断言被多族陈述时**只计一次**，**主条目取最新且陈述最强的一族**；旧族保留其未被蕴含的独有子结论，标 `superseded-by:<新族号>`，**不重复计数**。
 2. **蕴含只看陈述**：域（ℂ vs every field）、等式 vs 不等式、量词（∀C vs ∃c），不看族号先后；数值上更弱的界（如 `2.258 > 2.25`）视为被蕴含。
 3. **证据等级不继承**：主条目挂自己的证据等级（论文 / 陈述+`sorry` / 已编译），不借用旧族的证据强度。
+4. **共管判据（2026-12-07 定）**：两族**共用同一 scope 文档所列的 Comparator 挑战文件（且行号区间相同）**即共管；共管即按结论归并，不再用「同键不同强度」判。判据是**通用**的：不止 107 一对——凡两族的 `lean/docs/<族号>.md` 引用同一挑战文件的同一行区间，就得归并。
 
 当前落地：族 107 的 `ω ≤ 9/4`（ℂ）与 `ω < 2.258`、`ω < 2.371054886006746`、`α > 0.465`、`ω(1,0.709,1) < 2.092` 五条，
 在陈述层面均被族 379 的 `ω = 9/4`（every field）与矩形指数公式蕴含（逐条数值复核见
 [`radar/2026-11-29-family379-formalization-gap.md`](../radar/2026-11-29-family379-formalization-gap.md) 第五节、`repro/family379-gap/check-gap.py` 的 `G9`），
 故 `ω` 系列在雷达里只算 **1 条**，主条目归族 379。
+
+共管面的机器可读索引：[`radar/conclusion-index.json`](../radar/conclusion-index.json)（族 → 结论 → 主张族 → 被蕴含族 → 判据 → 证据 → 边界），
+门禁 `tools/check_conclusion_index.py`（离线、判据可判红），派生脚本 `repro/family379-gap/derive-conclusion-index.py`，
+钉版证据 `repro/family379-gap/evidence/scope/`（四族 scope 文档，`openai/math` @ `3344da5`）。
+
+当前共管面（派生值，同一锚点 = 同一 Lean 陈述）：族 379 与 **107** 共用 3 个锚点（`MatrixExponent.lean`）、
+与 **109** 共用 4 个（`NearSquareRootMultiplication.lean`、`MultitapeWeakETH.lean`）、与 **130** 共用 4 个（`ExactFourier.lean`、`UniformFourier.lean`）；
+三族的 scope 措辞在 379 的对应小节里分别保留 0.982456 / 1.0 / 1.0 的 token 覆盖率（阈值 0.95），反向覆盖率均低于 0.95，故蕴含方向可判。
 
 ### 2.2 过滤（30 秒）
 

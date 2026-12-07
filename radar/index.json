@@ -377,7 +377,7 @@
       "topic": "eighth"
     },
     {
-      "bytes": 19424,
+      "bytes": 22785,
       "date": "2026-11-29",
       "docs": [
         "docs/pipeline.md"
@@ -402,9 +402,11 @@
         "repro/family379-gap",
         "repro/family379-gap/README.md",
         "repro/family379-gap/dedup-census.py",
+        "repro/family379-gap/evidence/scope",
+        "repro/family379-gap/fetch-scope-docs.py",
         "repro/family379-gap/find-claim.py"
       ],
-      "sha256": "d25bbaa575aab122eb60a37df7dca3cadd26288ff7826b7d328b8dbc82576a8d",
+      "sha256": "3b5772d4464798882764930f6f648bf9beb7fa4c1b1eb355f645fe7e9b842e0c",
       "slug": "formalization-gap",
       "tags": [
         "formalization-gap"

@@ -51,6 +51,8 @@ GAPS_PATH = os.path.join(HERE, "data", "gaps.json")
 EVIDENCE_107 = os.path.join(HERE, "evidence", "contents-107.txt")
 EVIDENCE_379 = os.path.join(HERE, "evidence", "contents-379.txt")
 CARD = os.path.join(ROOT, "radar", "2026-11-29-family379-formalization-gap.md")
+LEDGER = os.path.join(ROOT, "radar", "conclusion-index.json")
+GATE = os.path.join(ROOT, "tools", "check_conclusion_index.py")
 PIPELINE = os.path.join(ROOT, "docs", "pipeline.md")
 
 EXPECTED_ROWS = 14
@@ -272,17 +274,36 @@ def check_dedup_numbers(data):
 
 
 def check_dedup_rule_written(data):
-    marker = "计数口径（族 107 / 379）"
+    """The counting rule must be written down, for all three co-managed pairs.
+
+    2026-12-07: the rule was widened from the single pair 107/379 to the three
+    pairs 107/109/130, and it must also name the machine-readable ledger and the
+    criterion that decides co-management.  A rule that only lives in prose is
+    exactly what this check exists to catch.
+    """
+    marker = "计数口径（族 107 / 109 / 130 / 379）"
     problems = []
     for name, text in (("docs/pipeline.md", data["pipeline"]), ("card", data["card"])):
         if marker not in text:
             problems.append("%s lacks the marker %r" % (name, marker))
-    for needle in ("主条目", "不重复计数"):
+    for needle in ("主条目", "不重复计数", "共管判据"):
         if needle not in data["pipeline"]:
             problems.append("pipeline rule lacks %r" % needle)
+    section = data["pipeline"].split(marker, 1)[-1].split("### 2.2", 1)[0]
+    for family in ("107", "109", "130"):
+        if family not in section:
+            problems.append("pipeline rule does not mention family %s" % family)
+    if "radar/conclusion-index.json" not in data["pipeline"]:
+        problems.append("pipeline rule does not point at radar/conclusion-index.json")
+    if "radar/conclusion-index.json" not in data["card"]:
+        problems.append("card does not point at radar/conclusion-index.json")
+    if not os.path.isfile(LEDGER):
+        problems.append("%s does not exist" % os.path.relpath(LEDGER, ROOT).replace(os.sep, "/"))
+    if not os.path.isfile(GATE):
+        problems.append("%s does not exist" % os.path.relpath(GATE, ROOT).replace(os.sep, "/"))
     if problems:
         return False, "; ".join(problems)
-    return True, "rule written into docs/pipeline.md and the card"
+    return True, "rule written into docs/pipeline.md and the card for 107/109/130, ledger + gate present"
 
 
 def check_table_shape(data):

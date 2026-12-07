@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""Derive the co-management structure of the families that share a scope document.
+
+`docs/pipeline.md` 2.1.1 counts a *conclusion*, not a family number.  That rule
+was written for one pair (family 107 / family 379) and then generalised by hand.
+This script does the generalisation mechanically, from pinned evidence only:
+
+  * `evidence/scope/<family>.md` -- the upstream scope documents, pinned at
+    commit 3344da5 by fetch-scope-docs.py;
+  * `comparator/<file>.lean`      -- the Comparator challenge sources, pinned by
+    fetch-comparator.py.
+
+For every pair (claimant, implied) it reports:
+
+  * the manuscripts both scope documents list (shared) and the ones only the
+    implied family lists (unique) -- a manuscript is the preprint directory in
+    the markdown link;
+  * the Comparator challenge files both scope documents cite **with the same
+    line range** -- that is the machine-level evidence that the two families
+    carry the *same* Lean statement, not merely a similarly named one;
+  * how much of the implied family's scope text survives verbatim inside the
+    claimant's scope text (token coverage) -- "same statement" needs the prose
+    too, because the scope text is where the strength of a claim lives.
+
+Nothing here reaches the network and nothing writes into the repository; the
+conclusion ledger (`radar/conclusion-index.json`) stores the result and
+`tools/check_conclusion_index.py` checks the ledger against it.
+
+Usage:
+    python repro/family379-gap/derive-conclusion-index.py
+    python repro/family379-gap/derive-conclusion-index.py --families 107,109,130,379
+    python repro/family379-gap/derive-conclusion-index.py --out /tmp/overlap.json
+
+Exit codes: 0 = derived; 1 = the pinned evidence is missing or unreadable.
+"""
+
+import argparse
+import difflib
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCOPE_DIR = os.path.join(HERE, "evidence", "scope")
+COMPARATOR_DIR = os.path.join(HERE, "comparator")
+
+MANUSCRIPT_RE = re.compile(r"preprints/([^/\)\s]+)/")
+LINK_RE = re.compile(
+    r"\[([^\]]*)\]\(\.\./ComparatorChallenges/([A-Za-z0-9_]+)\.lean(?:#L(\d+)(?:-L(\d+))?)?\)")
+HEADING_RE = re.compile(r"^#{2,3}\s+(.*?)\s*$")
+FENCE_RE = re.compile(r"^```")
+
+
+def normalize(text):
+    """Collapse whitespace so a paragraph can be compared across documents."""
+    return " ".join(text.split())
+
+
+def tokens(text):
+    return normalize(text).split(" ")
+
+
+def read(path):
+    with open(path, "rb") as handle:
+        return handle.read().decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+
+
+def split_blocks(section):
+    """Split a scope section into (subsection, kind, text) blocks.
+
+    Paragraphs are separated by blank lines, fenced blocks are kept verbatim as
+    their own block, and `### ` headings start a new subsection.
+    """
+    blocks = []
+    subsection = ""
+    buffer = []
+    in_fence = False
+    fence_lines = []
+
+    def flush_paragraph():
+        if not buffer:
+            return
+        text = "\n".join(buffer).strip()
+        if text:
+            blocks.append({"subsection": subsection, "kind": "paragraph", "text": text})
+        del buffer[:]
+
+    for line in section.splitlines():
+        if FENCE_RE.match(line):
+            if in_fence:
+                fence_lines.append(line)
+                blocks.append({"subsection": subsection, "kind": "fence",
+                               "text": "\n".join(fence_lines)})
+                fence_lines = []
+                in_fence = False
+            else:
+                flush_paragraph()
+                in_fence = True
+                fence_lines = [line]
+            continue
+        if in_fence:
+            fence_lines.append(line)
+            continue
+        heading = HEADING_RE.match(line)
+        if heading:
+            flush_paragraph()
+            subsection = heading.group(1)
+            continue
+        if not line.strip():
+            flush_paragraph()
+            continue
+        buffer.append(line)
+    flush_paragraph()
+    if in_fence and fence_lines:
+        blocks.append({"subsection": subsection, "kind": "fence", "text": "\n".join(fence_lines)})
+    return blocks
+
+
+def parse_scope_doc(path):
+    """Return the parsed shape of one upstream scope document."""
+    text = read(path)
+    scope_match = re.search(r"^##\s+Scope\s*$", text, re.MULTILINE)
+    links_match = re.search(r"^##\s+Comparator links\s*$", text, re.MULTILINE)
+    if not scope_match or not links_match:
+        raise ValueError("%s: no Scope / Comparator links section" % path)
+    scope_section = text[scope_match.end():links_match.start()]
+    links_section = text[links_match.end():]
+
+    manuscripts = sorted(set(MANUSCRIPT_RE.findall(text)))
+    links = []
+    for label, name, start, end in LINK_RE.findall(links_section):
+        links.append({
+            "label": normalize(label),
+            "file": name + ".lean",
+            "start": int(start) if start else None,
+            "end": int(end) if end else (int(start) if start else None),
+        })
+    title = ""
+    for line in text.splitlines():
+        if line.startswith("# "):
+            title = line[2:].strip()
+            break
+
+    blocks = split_blocks(scope_section)
+    scope_text = "\n\n".join(block["text"] for block in blocks)
+    return {
+        "family": os.path.basename(path)[:-3],
+        "title": title,
+        "manuscripts": manuscripts,
+        "links": links,
+        "blocks": blocks,
+        "scope_text": scope_text,
+        "anchors": sorted({(link["file"], link["start"], link["end"]) for link in links}),
+    }
+
+
+def coverage(needle, haystack):
+    """Fraction of `needle`'s tokens that appear in `haystack`, in order.
+
+    This is "how much of the implied family's wording survives inside the
+    claimant's wording".  It is 1.0 for a verbatim inclusion and drops when the
+    claimant words the same statement differently (family 379 writes
+    `omega_MM = omega(F;1,1,1) = 9/4` where family 107 writes
+    `omega(F;1,1,1) = 9/4`).
+    """
+    a = tokens(needle)
+    b = tokens(haystack)
+    if not a:
+        return 1.0
+    matcher = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    matched = sum(size for _, _, size in matcher.get_matching_blocks())
+    return matched / float(len(a))
+
+
+def anchor_key(anchor):
+    return "%s#L%s-L%s" % (anchor[0], anchor[1], anchor[2])
+
+
+def derive(families):
+    docs = {}
+    for family in families:
+        path = os.path.join(SCOPE_DIR, "%s.md" % family)
+        if not os.path.isfile(path):
+            raise IOError("missing pinned scope document: %s" % path)
+        docs[family] = parse_scope_doc(path)
+
+    pairs = []
+    for claimant in families:
+        for implied in families:
+            if claimant == implied:
+                continue
+            left = docs[claimant]
+            right = docs[implied]
+            shared_anchors = sorted(set(left["anchors"]) & set(right["anchors"]))
+            shared_manuscripts = sorted(set(left["manuscripts"]) & set(right["manuscripts"]))
+            if not shared_anchors and not shared_manuscripts:
+                continue
+            pairs.append({
+                "claimant": claimant,
+                "implied": implied,
+                "shared_anchors": [
+                    {"file": name, "start": start, "end": end} for name, start, end in shared_anchors
+                ],
+                "shared_anchor_keys": [anchor_key(a) for a in shared_anchors],
+                "claimant_only_anchors": [
+                    anchor_key(a) for a in sorted(set(left["anchors"]) - set(right["anchors"]))
+                ],
+                "implied_only_anchors": [
+                    anchor_key(a) for a in sorted(set(right["anchors"]) - set(left["anchors"]))
+                ],
+                "shared_manuscripts": shared_manuscripts,
+                "claimant_only_manuscripts": sorted(set(left["manuscripts"]) - set(right["manuscripts"])),
+                "implied_only_manuscripts": sorted(set(right["manuscripts"]) - set(left["manuscripts"])),
+                "scope_text_coverage": round(coverage(right["scope_text"], left["scope_text"]), 6),
+                "comparator_files": sorted({a[0] for a in shared_anchors}),
+            })
+    return {
+        "families": {
+            family: {
+                "title": doc["title"],
+                "manuscripts": doc["manuscripts"],
+                "anchors": [anchor_key(a) for a in doc["anchors"]],
+            }
+            for family, doc in docs.items()
+        },
+        "pairs": pairs,
+    }
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--families", default="107,109,130,379",
+                        help="comma separated family numbers (default: 107,109,130,379)")
+    parser.add_argument("--out", default=None, help="write the derived JSON here")
+    args = parser.parse_args(argv)
+
+    families = [part.strip() for part in args.families.split(",") if part.strip()]
+    try:
+        result = derive(families)
+    except (IOError, ValueError) as error:
+        print("derive: %s" % error, file=sys.stderr)
+        return 1
+
+    text = json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    if args.out:
+        with open(args.out, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(text)
+        try:
+            shown = os.path.relpath(args.out, HERE)
+        except ValueError:
+            shown = args.out
+        print("derive: wrote %s" % shown.replace(os.sep, "/"))
+    else:
+        sys.stdout.write(text)
+    for pair in result["pairs"]:
+        print("  %s -> %s: %d shared anchor(s), %d shared manuscript(s), scope coverage %.4f"
+              % (pair["claimant"], pair["implied"], len(pair["shared_anchors"]),
+                 len(pair["shared_manuscripts"]), pair["scope_text_coverage"]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

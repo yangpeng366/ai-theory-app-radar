@@ -2,6 +2,16 @@
 
 按时间倒序追加。每轮最少写：做了什么、证据、下一步。
 
+## 2026-12-07 · 共管面机器可读索引 + 2.1.1 扩到 107/109/130
+
+- 钉版证据（新）：`repro/family379-gap/evidence/scope/{107,109,130,379}.md`，上游 `openai/math` @ `3344da5`；取件脚本 `fetch-scope-docs.py`（`--check` 离线复核）
+- 新读数：在钉版 sha 上，107/109/130 的 scope 文档已更新到 2026-11 新稿，与 379 引用**完全相同**的 Comparator 锚点（共 3/4/4 个）
+- 措辞覆盖率（token）：107→379 = 0.982456、109→379 = 1.0、130→379 = 1.0；反向 0.067/0.177/0.145 ⇒ 蕴含方向由文本定
+- 新产物：`radar/conclusion-index.json`（7 条结论：族→结论→主张族→被蕴含族→判据→证据→边界）+ `derive-conclusion-index.py` + `tools/check_conclusion_index.py`（九项判据，`--self-demo` 六种改坏全红）+ `test_conclusion_index.py`
+- 口径落定：`docs/pipeline.md` 2.1.1 增第 4 条共管判据；卡片 379 增附 D
+- 证据：pytest 16 passed（本包）；`conclusion-index: PASS (7 entries, 3 co-managed, 14 anchors, 4 families)`；`fetch-scope-docs --check` 4/4；radar-index 13 cards 0 problem
+- 边界：仅陈述面（未编译 Lean、未读 paper.pdf）；判据依赖上游 scope 措辞，上游改写即判红
+
 ## 2026-12-05 · 复核轮：族 379 跨族共管普查 + 论文侧页级锚点 + G4 平台坑修
 
 - 触发与校准：飞书「下一步」仍指族 379 逐条表，但本地 HEAD 停在 `f02b42b`，而 `origin/main` 已有 `cb36cb9`（11-29）——该交付**已上远端**。故本轮不作重复交付，改为增量（先拉远端对齐，避免重做）

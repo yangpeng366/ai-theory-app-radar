@@ -1,0 +1,47 @@
+{
+  "schema": "ai-theory-app-radar/family379-scope-docs",
+  "schema_version": 1,
+  "repo": "openai/math",
+  "ref": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "ref_sha": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "source": "https://api.github.com/repos/openai/math/contents/lean/docs/<name> (Accept: application/vnd.github.raw)",
+  "caveat": "取件按 40 位 sha 钉版；sha256 是本地实际字节。scope 文档是上游的 自然语言陈述面，不是 Lean 证明体。",
+  "files": [
+    {
+      "name": "107.md",
+      "family": "107",
+      "bytes": 1972,
+      "sha256": "31d88810902fccb13f04d0e60e992cc5e2726d36379d4c4806391b96156ec01d",
+      "lines": 27,
+      "manuscripts": 4,
+      "challenge_refs": 1
+    },
+    {
+      "name": "109.md",
+      "family": "109",
+      "bytes": 2218,
+      "sha256": "7cc2acf75b770f059dab289f69058de5fb5500ceb32e2ccf7dbf692b02607c1d",
+      "lines": 24,
+      "manuscripts": 2,
+      "challenge_refs": 2
+    },
+    {
+      "name": "130.md",
+      "family": "130",
+      "bytes": 2119,
+      "sha256": "892a9f11be96f20274f8f436837c7dba0736f7ea3d23ca73b2f2bd358c7f090e",
+      "lines": 23,
+      "manuscripts": 3,
+      "challenge_refs": 2
+    },
+    {
+      "name": "379.md",
+      "family": "379",
+      "bytes": 9679,
+      "sha256": "46db2c1905f4687a732cba2eb11f50777fb5b64aefc99b9f5a3b4824cb7e1a8c",
+      "lines": 95,
+      "manuscripts": 7,
+      "challenge_refs": 8
+    }
+  ]
+}

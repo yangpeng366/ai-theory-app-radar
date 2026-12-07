@@ -1,6 +1,6 @@
 name: verify
 
-# Five independent gates over the review tooling.  Each job can go red on its
+# Six independent gates over the review tooling.  Each job can go red on its
 # own, so a red run names the broken property instead of "something failed".
 # Nothing here fetches the upstream review set: the suite, the encoding gate,
 # the static check, the contract gate and the radar index all run from the
@@ -88,3 +88,21 @@ jobs:
           diff -u radar/index.json "$RUNNER_TEMP/radar-index.json"
       - name: the committed index still describes every card
         run: python tools/check_radar_index.py
+
+  conclusion-index:
+    name: conclusion index (claim -> implied, offline)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: the pinned scope documents and Comparator sources still match their manifests
+        run: |
+          python repro/family379-gap/fetch-scope-docs.py --check
+          python repro/family379-gap/fetch-comparator.py --check
+      - name: the ledger agrees with a fresh derivation from the pinned scope documents
+        run: python tools/check_conclusion_index.py
+      - name: the gate can go red
+        run: python tools/check_conclusion_index.py --self-demo

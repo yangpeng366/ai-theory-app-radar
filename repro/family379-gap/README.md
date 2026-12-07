@@ -91,3 +91,32 @@ python repro/family379-gap/find-claim.py --out $env:TEMP\f379  # 论文侧页级
 ### 另一个坑：pytest 文件名必须全仓唯一
 
 CI 一行跑两个包（`pytest repro/family378-subexpsat repro/family379-gap`），而本包原名 `test_check_gap.py` 与 family378 包的同名文件撞名：包内无 `__init__.py` 时 pytest 按 basename 认模块，收集阶段就报 `import file mismatch`（远端 `cb36cb9` 的 offline self-test 就是因此红）。本包已改名为 `test_family379_gap.py`；**以后新增测试文件，basename 须全仓唯一**。
+
+## 共管面的机器可读索引（2026-12-07 增）
+
+把 `docs/pipeline.md` 2.1.1 的去重口径从「族 107 一对」扩到 107/109/130，并把共管面写成可复跑的台账。
+
+| 文件 | 用途 |
+|---|---|
+| `fetch-scope-docs.py` | 按钉版 sha 取四族 scope 文档（`lean/docs/{107,109,130,379}.md`）并记 sha256；`--check` 离线复核 |
+| `evidence/scope/*.md` | 四族 scope 文档（钉版 `3344da5`，字节与 sha256 见 `evidence/scope/manifest.json`） |
+| `derive-conclusion-index.py` | 离线派生共管结构：共用稿件、共用锚点（同一行号区间）、scope 文本 token 覆盖率 |
+| `../../radar/conclusion-index.json` | 结论级索引：族 → 结论 → 主张族 → 被蕴含族 → 判据 → 证据 → 边界 |
+| `../../tools/check_conclusion_index.py` | 索引门禁（离线，九项判据 + `--self-demo` 六种改坏全判红） |
+| `test_conclusion_index.py` | 门禁与派生层的离线回归测试（basename 全仓唯一） |
+
+```bash
+python repro/family379-gap/fetch-scope-docs.py --check          # 钉版证据未漂
+python repro/family379-gap/derive-conclusion-index.py            # 打印共管面
+python tools/check_conclusion_index.py                          # 索引门禁
+python tools/check_conclusion_index.py --self-demo               # 六种改坏全判红
+```
+
+本轮实测（2026-12-07）：
+
+```text
+conclusion-index: PASS (7 entries, 3 co-managed, 14 anchors, 4 families)
+self-demo: 6 mutation(s) all detected
+```
+
+**边界**：索引只管陈述面的归并；未编译 Lean、未读 `paper.pdf`。共管判据依赖上游 scope 文档的写法，上游改写措辞即需重取（`fetch-scope-docs.py` 与门禁会判红）。
