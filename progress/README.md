@@ -2,6 +2,16 @@
 
 按时间倒序追加。每轮最少写：做了什么、证据、下一步。
 
+## 2026-12-08 · 全库普查：共管恰好 3 对，没有第四对
+
+- 证据扩到全库：`repro/family379-gap/evidence/scope/` 现存上游 `openai/math` @ `3344da5` 的**全部 248 份** scope 文档（逐份核过字节数与 git blob sha1，248/248 吻合）
+- 答案：共管**恰好 3 对**（107+379、109+379、130+379），跨族共用语句区间 11 个、稿件 4 个，**没有第四对**
+- 新产物：`build-corpus-census.py` + `data/corpus-overlap.json` + `tools/check_scope_census.py`（离线重建 + 与结论索引互校，self-demo 五例判红）+ `test_scope_census.py`
+- 取件坑：raw / jsDelivr / github raw 本轮全程超时，contents API 限 60 次/时 → 改走 git blobless + `git archive`；`core.autocrlf=true` 会把 LF 检出成 CRLF（`G4` 同型坑第二次出现），须先归一再比 sha
+- 口径：12-05 按「挑战文件名」去重得 5 个跨族共用文件，本轮按「文件 + 行号区间」三元组得 11 个共用区间，两者不矛盾
+- 证据：scope-census PASS (248 documents, 3 pairs, 11 keys, 4 manuscripts)；conclusion-index PASS；pytest 66 passed；ruff 全过
+- 边界：仍只做陈述面；钉版为 2026-11-25，上游已前移到 `231fff3d`，换 sha 需重取重建
+
 ## 2026-12-07 · 共管面机器可读索引 + 2.1.1 扩到 107/109/130
 
 - 钉版证据（新）：`repro/family379-gap/evidence/scope/{107,109,130,379}.md`，上游 `openai/math` @ `3344da5`；取件脚本 `fetch-scope-docs.py`（`--check` 离线复核）

@@ -50,6 +50,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LEDGER = os.path.join(ROOT, "radar", "conclusion-index.json")
+CENSUS = os.path.join(ROOT, "repro", "family379-gap", "data", "corpus-overlap.json")
 DERIVE = os.path.join(ROOT, "repro", "family379-gap", "derive-conclusion-index.py")
 COMPARATOR = os.path.join(ROOT, "repro", "family379-gap", "comparator")
 SCOPE_MANIFEST = os.path.join(ROOT, "repro", "family379-gap", "evidence", "scope", "manifest.json")
@@ -275,6 +276,35 @@ def check_antisymmetry(ledger, problems):
             directions.add(direction)
 
 
+def check_corpus_census(ledger, problems):
+    """The ledger must agree with the corpus-wide census.
+
+    The ledger says which families are co-managed; the census says which families
+    are co-managed *in the whole corpus*.  If the census finds a pair the ledger
+    does not record, the ledger is incomplete; if the ledger records a pair the
+    census does not find, the ledger is wrong.
+    """
+    pointer = ledger.get("rule", {}).get("corpus_census")
+    if not pointer:
+        problems.append("the ledger does not point at a corpus census")
+        return
+    path = os.path.join(ROOT, pointer.replace("/", os.sep))
+    if not os.path.isfile(path):
+        problems.append("the corpus census %s does not exist" % pointer)
+        return
+    with open(path, encoding="utf-8") as handle:
+        census = json.load(handle)
+    ledger_pairs = set()
+    for entry in ledger.get("entries", []):
+        for implied in entry.get("implied_families", []):
+            ledger_pairs.add(tuple(sorted((entry.get("claimant_family"), implied))))
+    census_pairs = {tuple(sorted(pair["families"])) for pair in census.get("co_managed_pairs", [])}
+    for pair in sorted(census_pairs - ledger_pairs):
+        problems.append("the corpus census found a co-managed pair the ledger does not record: %s" % (pair,))
+    for pair in sorted(ledger_pairs - census_pairs):
+        problems.append("the ledger records a co-managed pair the corpus census does not find: %s" % (pair,))
+
+
 def check_overlap_snapshot(ledger, derived, problems):
     """The stored overlap must equal a fresh derivation from the pinned files."""
     pairs = {(p["claimant"], p["implied"]): p for p in derived["pairs"]}
@@ -314,6 +344,7 @@ def check(ledger, derived):
     check_completeness(ledger, derived, problems)
     check_co_management(ledger, derived, problems)
     check_antisymmetry(ledger, problems)
+    check_corpus_census(ledger, problems)
     check_overlap_snapshot(ledger, derived, problems)
     return problems
 

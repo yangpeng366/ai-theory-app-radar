@@ -79,7 +79,13 @@ DOC_PATTERNS = [
 ]
 
 CHECK_ID_RE = re.compile(r"^C(\d{1,2})\s+(.+)$")
-REFERENCE_RE = re.compile(r"(?<![A-Za-z0-9_])C(\d{1,2})(?![0-9])")
+# A check id is a standalone token: `C1`, `C24`.  The lookahead keeps an
+# upstream identifier such as `C0Absorption.lean` from being read as one.
+REFERENCE_RE = re.compile(r"(?<![A-Za-z0-9_])C(\d{1,2})(?![0-9A-Za-z_])")
+
+# Upstream texts are quoted verbatim, not written here.  A citation scan over
+# them would read upstream identifiers as check ids, so they are excluded.
+EXCLUDED_DIRS = (os.path.join("repro", "family379-gap", "evidence"),)
 
 
 def collect_checks():
@@ -120,6 +126,9 @@ def doc_files():
     seen = []
     for pattern in DOC_PATTERNS:
         for path in sorted(glob.glob(os.path.join(ROOT, pattern), recursive=True)):
+            relative = os.path.relpath(path, ROOT)
+            if any(relative.startswith(excluded + os.sep) for excluded in EXCLUDED_DIRS):
+                continue
             if os.path.isfile(path) and path not in seen:
                 seen.append(path)
     return seen

@@ -120,3 +120,37 @@ self-demo: 6 mutation(s) all detected
 ```
 
 **边界**：索引只管陈述面的归并；未编译 Lean、未读 `paper.pdf`。共管判据依赖上游 scope 文档的写法，上游改写措辞即需重取（`fetch-scope-docs.py` 与门禁会判红）。
+
+## 全库普查：共管恰好 3 对（2026-12-08 增）
+
+把共管判据套到上游**全库**，问一句「还有没有别的共管族」。取件与读数都在本仓内离线可复现。
+
+| 文件 | 用途 |
+|---|---|
+| `evidence/scope/*.md` | 上游 `openai/math` @ `3344da5` 的**全库 248 份** scope 文档（清单与逐份 sha256 / git blob sha1 见 `evidence/scope/manifest.json`） |
+| `build-corpus-census.py` | 确定性构建全库普查结果 |
+| `data/corpus-overlap.json` | 普查结果：计数、11 个跨族共用语句键、4 个共用稿件、3 对共管族 |
+| `../../tools/check_scope_census.py` | 普查门禁（离线重建 + 与结论索引互校，`--self-demo` 五例判红） |
+
+```bash
+python repro/family379-gap/fetch-scope-docs.py --check   # 248/248 与上游 blob 一致
+python repro/family379-gap/derive-conclusion-index.py --families all --census
+python repro/family379-gap/build-corpus-census.py     # 重建普查结果
+python tools/check_scope_census.py                   # 普查门禁
+python tools/check_scope_census.py --self-demo        # 五种改坏全判红
+```
+
+本轮实测（2026-12-08）：
+
+```text
+scope-census: PASS (248 documents, 3 co-managed pair(s), 11 shared statement key(s), 4 shared manuscript(s))
+self-demo: 5 mutation(s) all detected
+```
+
+### 取件坑（2026-12-08 实测）
+
+- **raw / jsDelivr / github raw 三条正文通道本轮全程超时**，只有 api.github.com 与 git 协议可用；contents API 限 60 次/时，取不动 248 份。
+  正文改走 `git clone --filter=blob:none` + `git archive`（约 9 分钟，懒取 blob）。
+- **`core.autocrlf=true` 会把归档的 LF 检出成 CRLF**：248 份的 git blob sha1 全部不匹配，归一后 248/248 吻合。
+  故取件与核对都先归一（`core.autocrlf=false` + CRLF→LF）。这是 `G4` 同型坑的第二次出现。
+- 口径差异：按「挑战文件名」去重得 5 个跨族共用文件（12-05 普查），按「文件 + 行号区间」三元组得 11 个共用区间；两者不矛盾，别混用。

@@ -54,14 +54,25 @@
 - 原因：结论属于卡片正文；索引一旦带判断，就多了一份没人复核的结论副本。
 - 对策：索引只写 date / topic / slug / title / tags / labels / families 与 `repro/`、`docs/`、关联卡指针，结论留在卡里。
 
+### 8. 上游证据入库后，两个门禁会误伤（2026-12-08 实测）
+
+- 症状一：`fetch-scope-docs.py --check` 说 248/248 全不匹配，byte 数也差 4691。
+- 症状二：`check_check_contract.py` 报「324.md 引用了未定义的检查编号」。
+- 原因一：`core.autocrlf=true` 把 git 归档的 LF 检出成 CRLF（**`G4` 同型坑第二次**）；上游 blob 与 API 清单都是 LF 字节。
+  对策：取件用 `git -c core.autocrlf=false archive`，核对前先 CRLF→LF 归一。
+- 原因二：引用扫描把上游标识符 `C0Absorption.lean` 的前缀当成了检查编号。
+  对策：检查编号须是独立词（正则加 `(?![0-9A-Za-z_])`），且**上游证据目录不进扫描范围**（`EXCLUDED_DIRS`）——引文不是我们写的文档。
+
 ### 本地自测怎么跑
 
-仓库根目录依次跑，五项各自能独立红：
+仓库根目录依次跑，各项各自能独立红：
 
 ```bash
-python -m pytest repro/family378-subexpsat -q   # 离线自测，43 例，0 网络
+python -m pytest repro/family378-subexpsat repro/family379-gap -q   # 离线自测，66 例，0 网络
 python tools/check_repo_encoding.py             # UTF-8 无 BOM，全仓
 ruff check repro tools                          # 静态检查
 python tools/check_check_contract.py            # C1..C24、引用、取件 pin
 python tools/check_radar_index.py               # radar/index.json 与卡片一致
+python tools/check_conclusion_index.py          # 结论索引 ↔ 钉版证据、↔ 全库普查
+python tools/check_scope_census.py              # 全库 248 份 scope 文档的共管普查
 ```

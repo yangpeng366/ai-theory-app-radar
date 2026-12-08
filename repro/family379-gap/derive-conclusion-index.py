@@ -27,8 +27,9 @@ conclusion ledger (`radar/conclusion-index.json`) stores the result and
 `tools/check_conclusion_index.py` checks the ledger against it.
 
 Usage:
-    python repro/family379-gap/derive-conclusion-index.py
-    python repro/family379-gap/derive-conclusion-index.py --families 107,109,130,379
+    python repro/family379-gap/derive-conclusion-index.py                     # the four focus families
+    python repro/family379-gap/derive-conclusion-index.py --families all      # the whole corpus
+    python repro/family379-gap/derive-conclusion-index.py --docs-dir DIR      # census another directory
     python repro/family379-gap/derive-conclusion-index.py --out /tmp/overlap.json
 
 Exit codes: 0 = derived; 1 = the pinned evidence is missing or unreadable.
@@ -177,10 +178,22 @@ def anchor_key(anchor):
     return "%s#L%s-L%s" % (anchor[0], anchor[1], anchor[2])
 
 
-def derive(families):
+def derive(families, docs_dir=None):
+    """Read the pinned scope documents and derive the co-management structure.
+
+    `families` is a list of family numbers; `None` means "every document in the
+    directory", which is how the whole upstream corpus is censused.
+    """
     docs = {}
+    if families is None:
+        directory = docs_dir or SCOPE_DIR
+        if not os.path.isdir(directory):
+            raise IOError("no scope document directory: %s" % directory)
+        families = sorted(name[:-3] for name in os.listdir(directory) if name.endswith(".md"))
+    else:
+        directory = docs_dir or SCOPE_DIR
     for family in families:
-        path = os.path.join(SCOPE_DIR, "%s.md" % family)
+        path = os.path.join(directory, "%s.md" % family)
         if not os.path.isfile(path):
             raise IOError("missing pinned scope document: %s" % path)
         docs[family] = parse_scope_doc(path)
@@ -215,6 +228,38 @@ def derive(families):
                 "scope_text_coverage": round(coverage(right["scope_text"], left["scope_text"]), 6),
                 "comparator_files": sorted({a[0] for a in shared_anchors}),
             })
+    anchor_owners = {}
+    manuscript_owners = {}
+    for family, doc in docs.items():
+        for anchor in doc["anchors"]:
+            anchor_owners.setdefault(anchor_key(anchor), []).append(family)
+        for manuscript in doc["manuscripts"]:
+            manuscript_owners.setdefault(manuscript, []).append(family)
+    shared_anchors = {key: sorted(owners) for key, owners in anchor_owners.items() if len(owners) > 1}
+    shared_manuscripts = {key: sorted(owners) for key, owners in manuscript_owners.items() if len(owners) > 1}
+    unordered = {}
+    for pair in pairs:
+        key = tuple(sorted((pair["claimant"], pair["implied"])))
+        entry = unordered.setdefault(key, {"families": list(key), "shared_anchors": [], "shared_manuscripts": []})
+        entry["shared_anchors"].extend(pair["shared_anchor_keys"])
+        entry["shared_manuscripts"].extend(pair["shared_manuscripts"])
+    for entry in unordered.values():
+        entry["shared_anchors"] = sorted(set(entry["shared_anchors"]))
+        entry["shared_manuscripts"] = sorted(set(entry["shared_manuscripts"]))
+    distinct_manuscripts = set(manuscript_owners)
+    distinct_anchors = set(anchor_owners)
+    census = {
+        "documents": len(docs),
+        "manuscript_citations": sum(len(doc["manuscripts"]) for doc in docs.values()),
+        "manuscript_distinct": len(distinct_manuscripts),
+        "manuscript_shared": len(shared_manuscripts),
+        "anchor_citations": sum(len(doc["anchors"]) for doc in docs.values()),
+        "anchor_distinct": len(distinct_anchors),
+        "anchor_shared": len(shared_anchors),
+        "shared_anchor_owners": shared_anchors,
+        "shared_manuscript_owners": shared_manuscripts,
+        "co_managed_pairs": [unordered[key] for key in sorted(unordered)],
+    }
     return {
         "families": {
             family: {
@@ -225,6 +270,7 @@ def derive(families):
             for family, doc in docs.items()
         },
         "pairs": pairs,
+        "census": census,
     }
 
 
@@ -232,12 +278,17 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--families", default="107,109,130,379",
                         help="comma separated family numbers (default: 107,109,130,379)")
+    parser.add_argument("--docs-dir", default=None,
+                        help="directory holding the scope documents (default: the pinned evidence directory)")
+    parser.add_argument("--census", action="store_true",
+                        help="print the corpus census summary instead of the pair list")
     parser.add_argument("--out", default=None, help="write the derived JSON here")
     args = parser.parse_args(argv)
 
-    families = [part.strip() for part in args.families.split(",") if part.strip()]
+    families = None if args.families.strip() == "all" else [
+        part.strip() for part in args.families.split(",") if part.strip()]
     try:
-        result = derive(families)
+        result = derive(families, docs_dir=args.docs_dir)
     except (IOError, ValueError) as error:
         print("derive: %s" % error, file=sys.stderr)
         return 1
@@ -257,6 +308,18 @@ def main(argv=None):
         print("  %s -> %s: %d shared anchor(s), %d shared manuscript(s), scope coverage %.4f"
               % (pair["claimant"], pair["implied"], len(pair["shared_anchors"]),
                  len(pair["shared_manuscripts"]), pair["scope_text_coverage"]))
+    if args.census:
+        census = result["census"]
+        print("census: %d document(s); manuscripts %d citations -> %d distinct (%d shared);"
+              % (census["documents"], census["manuscript_citations"], census["manuscript_distinct"],
+                 census["manuscript_shared"]))
+        print("        statements %d citations -> %d distinct (%d shared)"
+              % (census["anchor_citations"], census["anchor_distinct"], census["anchor_shared"]))
+        print("co-managed pairs: %d" % len(census["co_managed_pairs"]))
+        for pair in census["co_managed_pairs"]:
+            print("  %s + %s: %d shared anchor(s), %d shared manuscript(s)"
+                  % (pair["families"][0], pair["families"][1],
+                     len(pair["shared_anchors"]), len(pair["shared_manuscripts"])))
     return 0
 
 

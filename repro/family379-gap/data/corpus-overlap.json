@@ -1,0 +1,222 @@
+{
+  "co_managed_pairs": [
+    {
+      "families": [
+        "107",
+        "379"
+      ],
+      "shared_anchors": [
+        "MatrixExponent.lean#L106-L107",
+        "MatrixExponent.lean#L110-L118",
+        "MatrixExponent.lean#L121-L131"
+      ],
+      "shared_manuscripts": [
+        "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+        "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026"
+      ]
+    },
+    {
+      "families": [
+        "109",
+        "379"
+      ],
+      "shared_anchors": [
+        "MultitapeWeakETH.lean#L371-L382",
+        "MultitapeWeakETH.lean#L387-L401",
+        "NearSquareRootMultiplication.lean#L105-L123",
+        "NearSquareRootMultiplication.lean#L130-L151"
+      ],
+      "shared_manuscripts": [
+        "The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026"
+      ]
+    },
+    {
+      "families": [
+        "130",
+        "379"
+      ],
+      "shared_anchors": [
+        "ExactFourier.lean#L232-L245",
+        "ExactFourier.lean#L294-L310",
+        "ExactFourier.lean#L51-L57",
+        "UniformFourier.lean#L317-L330"
+      ],
+      "shared_manuscripts": [
+        "The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026"
+      ]
+    }
+  ],
+  "counts": {
+    "anchor_citations": 453,
+    "anchor_distinct": 442,
+    "anchor_shared": 11,
+    "co_managed_pairs": 3,
+    "documents": 248,
+    "manuscript_citations": 358,
+    "manuscript_distinct": 354,
+    "manuscript_shared": 4
+  },
+  "criteria": {
+    "co_managed": "两族共用同一语句键或同一稿件键",
+    "manuscript_key": "preprint 目录名",
+    "note": "按「挑战文件名」去重的旧口径会把同一文件里的多个行区间算作一条；本普查按三元组，故语句数与 12-05 普查的读数不同，两者不矛盾。",
+    "statement_key": "Comparator 挑战文件 + 行号区间（三元组）"
+  },
+  "directed_pairs": [
+    {
+      "claimant": "107",
+      "implied": "379",
+      "scope_text_coverage": 0.067146,
+      "shared_anchor_keys": [
+        "MatrixExponent.lean#L106-L107",
+        "MatrixExponent.lean#L110-L118",
+        "MatrixExponent.lean#L121-L131"
+      ],
+      "shared_manuscripts": [
+        "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+        "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026"
+      ]
+    },
+    {
+      "claimant": "109",
+      "implied": "379",
+      "scope_text_coverage": 0.177458,
+      "shared_anchor_keys": [
+        "MultitapeWeakETH.lean#L371-L382",
+        "MultitapeWeakETH.lean#L387-L401",
+        "NearSquareRootMultiplication.lean#L105-L123",
+        "NearSquareRootMultiplication.lean#L130-L151"
+      ],
+      "shared_manuscripts": [
+        "The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026"
+      ]
+    },
+    {
+      "claimant": "130",
+      "implied": "379",
+      "scope_text_coverage": 0.145084,
+      "shared_anchor_keys": [
+        "ExactFourier.lean#L51-L57",
+        "ExactFourier.lean#L232-L245",
+        "ExactFourier.lean#L294-L310",
+        "UniformFourier.lean#L317-L330"
+      ],
+      "shared_manuscripts": [
+        "The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026"
+      ]
+    },
+    {
+      "claimant": "379",
+      "implied": "107",
+      "scope_text_coverage": 0.982456,
+      "shared_anchor_keys": [
+        "MatrixExponent.lean#L106-L107",
+        "MatrixExponent.lean#L110-L118",
+        "MatrixExponent.lean#L121-L131"
+      ],
+      "shared_manuscripts": [
+        "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026",
+        "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026"
+      ]
+    },
+    {
+      "claimant": "379",
+      "implied": "109",
+      "scope_text_coverage": 1.0,
+      "shared_anchor_keys": [
+        "MultitapeWeakETH.lean#L371-L382",
+        "MultitapeWeakETH.lean#L387-L401",
+        "NearSquareRootMultiplication.lean#L105-L123",
+        "NearSquareRootMultiplication.lean#L130-L151"
+      ],
+      "shared_manuscripts": [
+        "The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026"
+      ]
+    },
+    {
+      "claimant": "379",
+      "implied": "130",
+      "scope_text_coverage": 1.0,
+      "shared_anchor_keys": [
+        "ExactFourier.lean#L51-L57",
+        "ExactFourier.lean#L232-L245",
+        "ExactFourier.lean#L294-L310",
+        "UniformFourier.lean#L317-L330"
+      ],
+      "shared_manuscripts": [
+        "The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026"
+      ]
+    }
+  ],
+  "schema": "ai-theory-app-radar/scope-census",
+  "schema_version": 1,
+  "shared_anchor_owners": {
+    "ExactFourier.lean#L232-L245": [
+      "130",
+      "379"
+    ],
+    "ExactFourier.lean#L294-L310": [
+      "130",
+      "379"
+    ],
+    "ExactFourier.lean#L51-L57": [
+      "130",
+      "379"
+    ],
+    "MatrixExponent.lean#L106-L107": [
+      "107",
+      "379"
+    ],
+    "MatrixExponent.lean#L110-L118": [
+      "107",
+      "379"
+    ],
+    "MatrixExponent.lean#L121-L131": [
+      "107",
+      "379"
+    ],
+    "MultitapeWeakETH.lean#L371-L382": [
+      "109",
+      "379"
+    ],
+    "MultitapeWeakETH.lean#L387-L401": [
+      "109",
+      "379"
+    ],
+    "NearSquareRootMultiplication.lean#L105-L123": [
+      "109",
+      "379"
+    ],
+    "NearSquareRootMultiplication.lean#L130-L151": [
+      "109",
+      "379"
+    ],
+    "UniformFourier.lean#L317-L330": [
+      "130",
+      "379"
+    ]
+  },
+  "shared_manuscript_owners": {
+    "Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026": [
+      "107",
+      "379"
+    ],
+    "The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026": [
+      "130",
+      "379"
+    ],
+    "The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026": [
+      "109",
+      "379"
+    ],
+    "The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026": [
+      "107",
+      "379"
+    ]
+  },
+  "upstream": {
+    "ref_sha": "3344da59991ed94f9ba711217b29c1d760badfa6",
+    "repo": "openai/math",
+    "scope_docs": "repro/family379-gap/evidence/scope"
+  }
+}

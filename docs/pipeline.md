@@ -77,11 +77,17 @@ AI 数学产出速度已超过人类审稿速度。跟进重点不是追每一�
 
 共管面的机器可读索引：[`radar/conclusion-index.json`](../radar/conclusion-index.json)（族 → 结论 → 主张族 → 被蕴含族 → 判据 → 证据 → 边界），
 门禁 `tools/check_conclusion_index.py`（离线、判据可判红），派生脚本 `repro/family379-gap/derive-conclusion-index.py`，
-钉版证据 `repro/family379-gap/evidence/scope/`（四族 scope 文档，`openai/math` @ `3344da5`）。
+钉版证据 `repro/family379-gap/evidence/scope/`（上游 `openai/math` @ `3344da5` 的**全库 248 份** scope 文档，取件脚本 `repro/family379-gap/fetch-scope-docs.py`，`--check` 离线复核）。
 
 当前共管面（派生值，同一锚点 = 同一 Lean 陈述）：族 379 与 **107** 共用 3 个锚点（`MatrixExponent.lean`）、
 与 **109** 共用 4 个（`NearSquareRootMultiplication.lean`、`MultitapeWeakETH.lean`）、与 **130** 共用 4 个（`ExactFourier.lean`、`UniformFourier.lean`）；
 三族的 scope 措辞在 379 的对应小节里分别保留 0.982456 / 1.0 / 1.0 的 token 覆盖率（阈值 0.95），反向覆盖率均低于 0.95，故蕴含方向可判。
+
+**全库普查（2026-12-08）**：把上述判据套到钉版 sha 的**全部 248 份** scope 文档（语句键 = 挑战文件 + 行号区间，稿件键 = preprint 目录），
+共管族**恰好 3 对，且全与族 379 有关**（107 / 109 / 130），**没有第四对**；跨族共用的语句键 11 个、稿件 4 个。
+普查结果落在 [`repro/family379-gap/data/corpus-overlap.json`](../repro/family379-gap/data/corpus-overlap.json)，
+门禁 `tools/check_scope_census.py`（离线重建 + 与结论索引互校，判据各自可判红），构建器 `repro/family379-gap/build-corpus-census.py`。
+口径提示：12-05 的普查按「挑战**文件名**」去重（得 5 个跨族共用文件），本普查按「文件 + 行号区间」三元组（得 11 个共用区间），两者不矛盾。
 
 ### 2.2 过滤（30 秒）
 

@@ -106,3 +106,12 @@ jobs:
         run: python tools/check_conclusion_index.py
       - name: the gate can go red
         run: python tools/check_conclusion_index.py --self-demo
+      - name: the corpus census is reproducible and agrees with the ledger
+        # Rebuilds the census from the 248 pinned scope documents and cross-checks
+        # it against radar/conclusion-index.json: no co-managed pair may exist in
+        # one artefact and not the other.
+        run: |
+          python repro/family379-gap/build-corpus-census.py --out "$RUNNER_TEMP/corpus-overlap.json"
+          diff -u repro/family379-gap/data/corpus-overlap.json "$RUNNER_TEMP/corpus-overlap.json"
+          python tools/check_scope_census.py
+          python tools/check_scope_census.py --self-demo
