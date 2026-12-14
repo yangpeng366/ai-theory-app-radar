@@ -85,8 +85,8 @@ def test_the_shared_statement_keys_are_exactly_the_three_pairs(census):
 def test_the_pinned_corpus_matches_its_manifest():
     with open(MANIFEST, encoding="utf-8") as handle:
         manifest = json.load(handle)
-    assert manifest["corpus"]["pinned_here"] == 248
-    assert len(manifest["files"]) == 248
+    assert manifest["corpus"]["pinned_here"] == 252
+    assert len(manifest["files"]) == 252
     for entry in manifest["files"]:
         path = os.path.join(SCOPE_DIR, entry["name"])
         with open(path, "rb") as handle:

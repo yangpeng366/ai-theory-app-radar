@@ -2,14 +2,14 @@
   "schema": "ai-theory-app-radar/family379-scope-docs",
   "schema_version": 2,
   "repo": "openai/math",
-  "ref": "3344da59991ed94f9ba711217b29c1d760badfa6",
-  "ref_sha": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "ref": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "ref_sha": "0a7d702ba75db81ba09de7600adeefcd637588c1",
   "source": "目录清单：https://api.github.com/repos/openai/math/contents/lean/docs?ref=<sha>（1 次 API 调用）；正文通道：git 归档 / raw.githubusercontent.com / contents API",
   "caveat": "取件按 40 位 sha 钉版。sha256 与 git_blob_sha1 均对上游 blob 的 LF 字节计算；本机 core.autocrlf=true 会把工作副本转成 CRLF，故核对前先归一。scope 文档是上游的自然语言陈述面，不是 Lean 证明体。",
   "corpus": {
-    "upstream_docs": 248,
-    "upstream_bytes": 381930,
-    "pinned_here": 248
+    "upstream_docs": 252,
+    "upstream_bytes": 398271,
+    "pinned_here": 252
   },
   "focus": [
     "107.md",
@@ -3777,6 +3777,100 @@
       "challenge_files": [
         "Hirsch",
         "LinearProgramming"
+      ]
+    },
+    {
+      "name": "381.md",
+      "family": "381",
+      "bytes": 1829,
+      "sha256": "9eb15c9142145f468c8cb1c55a0bc488ce0315aac3bacda8e0bc0d06045350f9",
+      "git_blob_sha1": "93884c229acd68f98ce10375e27cd69480988960",
+      "lines": 23,
+      "manuscripts": [
+        "A-smoothly-knotted-two-sphere-with-infinite-cyclic-knot-group-December-4-2026",
+        "Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026",
+        "Gluing-sweep-operators-and-skein-width-in-dimension-four-December-4-2026",
+        "Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026",
+        "The-connected-sum-monoid-of-smooth-homotopy-four-spheres-December-4-2026",
+        "The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026"
+      ],
+      "challenge_files": [
+        "SmoothPoincare"
+      ]
+    },
+    {
+      "name": "382.md",
+      "family": "382",
+      "bytes": 7353,
+      "sha256": "261dd4017a88163863643474f11802241f4a58c1850d114142d40609b10ce56a",
+      "git_blob_sha1": "fda2e1a45472986b29b51ec52db4eb5a02de941c",
+      "lines": 54,
+      "manuscripts": [
+        "Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026",
+        "Algebraic-independence-of-odd-zeta-values-December-11-2026",
+        "Arithmetic-tensor-geometry-December-11-2026",
+        "Monodromy-and-algebraic-relations-among-periods-December-11-2026",
+        "Schanuels-conjecture-December-11-2026",
+        "The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026",
+        "The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026",
+        "The-p-adic-Schanuel-conjecture-December-11-2026"
+      ],
+      "challenge_files": [
+        "AlgebraicIndependenceEPi",
+        "AlgebraicIndependenceExpPi",
+        "ComplexFourExponentials",
+        "ComplexLogarithms",
+        "CurvePeriodApproximation",
+        "CurvePeriodSubspace",
+        "ExponentialPowers",
+        "FourExponentials",
+        "HoffmanBasis",
+        "PadicLogarithms",
+        "PadicSchanuel",
+        "PiPolynomialApproximation",
+        "RiemannZetaValues",
+        "Schanuel",
+        "SchanuelDiscrepancies",
+        "TranscendentalExpExp",
+        "ZagierMZV"
+      ]
+    },
+    {
+      "name": "383.md",
+      "family": "383",
+      "bytes": 5211,
+      "sha256": "efd54b3d954716cce5e3d9d98b8c755f35125f9f3f8de86f54cc1289140f31ea",
+      "git_blob_sha1": "645b11f99313528033f68e99a8a74b5211fd3214",
+      "lines": 37,
+      "manuscripts": [
+        "Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026",
+        "The-abc-conjecture-December-11-2026",
+        "Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026"
+      ],
+      "challenge_files": [
+        "ClassicalABC",
+        "EffectiveABC",
+        "EffectiveVojta",
+        "EffectiveZilberPink",
+        "MinimalFourTermException",
+        "SharpHigherABC",
+        "TruncatedVojta",
+        "UnboundedVojta"
+      ]
+    },
+    {
+      "name": "384.md",
+      "family": "384",
+      "bytes": 1948,
+      "sha256": "6767a0a01636c6dd8c0a048f5a831a11c3aaea1796c72c71974d01efd052248f",
+      "git_blob_sha1": "24f6658bd9f95773b93de399c0a75d5659f6093f",
+      "lines": 22,
+      "manuscripts": [
+        "The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026"
+      ],
+      "challenge_files": [
+        "ExtendedRiemannHypothesis",
+        "HeckeArtin"
       ]
     }
   ]

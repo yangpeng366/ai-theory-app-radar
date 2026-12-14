@@ -47,13 +47,13 @@
     }
   ],
   "counts": {
-    "anchor_citations": 453,
-    "anchor_distinct": 442,
+    "anchor_citations": 497,
+    "anchor_distinct": 486,
     "anchor_shared": 11,
     "co_managed_pairs": 3,
-    "documents": 248,
-    "manuscript_citations": 358,
-    "manuscript_distinct": 354,
+    "documents": 252,
+    "manuscript_citations": 376,
+    "manuscript_distinct": 372,
     "manuscript_shared": 4
   },
   "criteria": {
@@ -215,7 +215,7 @@
     ]
   },
   "upstream": {
-    "ref_sha": "3344da59991ed94f9ba711217b29c1d760badfa6",
+    "ref_sha": "0a7d702ba75db81ba09de7600adeefcd637588c1",
     "repo": "openai/math",
     "scope_docs": "repro/family379-gap/evidence/scope"
   }

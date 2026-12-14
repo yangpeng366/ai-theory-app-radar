@@ -127,13 +127,16 @@ self-demo: 6 mutation(s) all detected
 
 | 文件 | 用途 |
 |---|---|
-| `evidence/scope/*.md` | 上游 `openai/math` @ `3344da5` 的**全库 248 份** scope 文档（清单与逐份 sha256 / git blob sha1 见 `evidence/scope/manifest.json`） |
+| `evidence/scope/*.md` | 上游 `openai/math` @ `0a7d702`（2026-12-12）的**全库 252 份** scope 文档（清单与逐份 sha256 / git blob sha1 见 `evidence/scope/manifest.json`） |
+| `check-anchor-drift.py` | 复核 14 条行号锚点在当前上游是否仍指同一处声明（分 `same` / `moved` / `gone-upstream`） |
 | `build-corpus-census.py` | 确定性构建全库普查结果 |
 | `data/corpus-overlap.json` | 普查结果：计数、11 个跨族共用语句键、4 个共用稿件、3 对共管族 |
 | `../../tools/check_scope_census.py` | 普查门禁（离线重建 + 与结论索引互校，`--self-demo` 五例判红） |
 
 ```bash
-python repro/family379-gap/fetch-scope-docs.py --check   # 248/248 与上游 blob 一致
+python repro/family379-gap/fetch-scope-docs.py --check   # 252/252 与上游 blob 一致
+python repro/family379-gap/fetch-scope-docs.py --sync --ref <sha>   # 重钉到新 sha（保留已有的、补取新增的、报出漂移的）
+python repro/family379-gap/check-anchor-drift.py --ref <sha>      # 锚点是否漂移
 python repro/family379-gap/derive-conclusion-index.py --families all --census
 python repro/family379-gap/build-corpus-census.py     # 重建普查结果
 python tools/check_scope_census.py                   # 普查门禁
@@ -143,8 +146,9 @@ python tools/check_scope_census.py --self-demo        # 五种改坏全判红
 本轮实测（2026-12-08）：
 
 ```text
-scope-census: PASS (248 documents, 3 co-managed pair(s), 11 shared statement key(s), 4 shared manuscript(s))
+scope-census: PASS (252 documents, 3 co-managed pair(s), 11 shared statement key(s), 4 shared manuscript(s))
 self-demo: 5 mutation(s) all detected
+anchors: 14, drifted: 0
 ```
 
 ### 取件坑（2026-12-08 实测）
@@ -154,3 +158,7 @@ self-demo: 5 mutation(s) all detected
 - **`core.autocrlf=true` 会把归档的 LF 检出成 CRLF**：248 份的 git blob sha1 全部不匹配，归一后 248/248 吻合。
   故取件与核对都先归一（`core.autocrlf=false` + CRLF→LF）。这是 `G4` 同型坑的第二次出现。
 - 口径差异：按「挑战文件名」去重得 5 个跨族共用文件（12-05 普查），按「文件 + 行号区间」三元组得 11 个共用区间；两者不矛盾，别混用。
+- **上游会动，钉版要能重钉**：`fetch-scope-docs.py --sync --ref <sha>` 会逐份核 blob sha1（保留已有的、补取新增的、**报出已变而保留不动的**），
+  再重写清单；2026-12-15 实测：248 保留 + 4 新增 + 0 漂移。另 8 个 Comparator 源上游**全变**，故行号锚点另需 `check-anchor-drift.py` 体检。
+- **声明名可能带命名空间**：`theorem IntegerMultiplication.sub_nlogn_integer_multiplication` 的裸名是 `sub_nlogn_integer_multiplication`，
+  比对时要同时索引限定名与裸名（与 `G3` 同约定），否则会误报「不在钉版里」。

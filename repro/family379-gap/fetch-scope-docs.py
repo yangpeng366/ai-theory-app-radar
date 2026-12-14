@@ -24,6 +24,7 @@ not):
 
     python repro/family379-gap/fetch-scope-docs.py --check      # offline verify
     python repro/family379-gap/fetch-scope-docs.py --index DIR   # re-index a copy
+    python repro/family379-gap/fetch-scope-docs.py --sync        # re-pin the corpus to a new sha
     python repro/family379-gap/fetch-scope-docs.py               # fetch the corpus
     python repro/family379-gap/fetch-scope-docs.py --channel raw --focus
 
@@ -87,6 +88,7 @@ def run_git(args, cwd=None):
 
 
 def listing(ref):
+
     """The upstream directory listing at `ref` (one API call for the corpus)."""
     payload = json.loads(get("%s/contents/lean/docs?ref=%s" % (API, ref)).decode("utf-8"))
     entries = {}
@@ -96,6 +98,29 @@ def listing(ref):
     if not entries:
         raise ValueError("no scope documents at %s" % ref)
     return entries
+
+
+def fetch_bytes(name, ref, tries=3):
+    """One document, with a fallback channel.
+
+    raw.githubusercontent.com resets connections now and then from this network,
+    so every file is retried before the contents API is used as the second
+    channel.  The API is rate limited to 60 requests/hour, so it only serves the
+    files raw could not deliver.
+    """
+    last = None
+    for attempt in range(tries):
+        try:
+            return get(RAW % (ref, name), timeout=20)
+        except Exception as error:  # noqa: BLE001
+            last = error
+            time.sleep(1.0 * (attempt + 1))
+    try:
+        return get("%s/contents/lean/docs/%s?ref=%s" % (API, name, ref),
+                   timeout=30, accept="application/vnd.github.raw")
+    except Exception as error:  # noqa: BLE001
+        raise RuntimeError("%s: raw failed (%s), contents API failed (%s)"
+                           % (name, last, error))
 
 
 def channel_git(ref, dest_dir):
@@ -287,6 +312,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true", help="offline: verify local files against the manifest")
     parser.add_argument("--index", metavar="DIR", help="verify a local copy against upstream and rewrite the manifest")
+    parser.add_argument("--sync", action="store_true",
+                        help="re-pin the corpus: verify what is here, fetch what is missing")
     parser.add_argument("--channel", default="git", choices=("git", "raw"), help="fetch channel (default: git)")
     parser.add_argument("--focus", action="store_true", help="fetch only the four focus families")
     parser.add_argument("--ref", default=PINNED_REF, help="commit to fetch (default: the pinned sha)")
@@ -295,7 +322,60 @@ def main(argv=None):
         return check()
     if args.index:
         return index(args.index, args.ref)
+    if args.sync:
+        return sync(args.ref)
     return fetch(args.ref, args.channel, args.focus)
+
+
+def sync(ref):
+    """Re-pin the corpus to `ref`: verify what we have, fetch what is missing.
+
+    A document that is already in the corpus is verified against the upstream
+    blob digest and kept; a document that is new is fetched and verified the
+    same way.  A document that upstream changed is *not* silently replaced:
+    the mismatch is reported, because a changed scope document means the census
+    has to be re-derived rather than re-used.
+    """
+    entries = listing(ref)
+    os.makedirs(SCOPE, exist_ok=True)
+    kept, added, drifted, failed = 0, 0, [], []
+    for name in sorted(entries):
+        path = os.path.join(SCOPE, name)
+        if os.path.isfile(path):
+            with open(path, "rb") as handle:
+                data = normalized(handle.read())
+            if blob_sha1(data) == entries[name]["blob_sha1"]:
+                kept += 1
+                continue
+            drifted.append(name)
+            continue
+        try:
+            data = fetch_bytes(name, ref)
+        except RuntimeError as error:
+            failed.append(str(error))
+            print("FAIL %s" % error)
+            continue
+        if blob_sha1(data) != entries[name]["blob_sha1"]:
+            failed.append("%s: not the upstream blob" % name)
+            print("FAIL %s: not the upstream blob" % name)
+            continue
+        with open(path, "wb") as handle:
+            handle.write(data)
+        added += 1
+    if drifted:
+        print("DRIFT: %d document(s) changed upstream and were kept as they are:"
+              % len(drifted))
+        for name in drifted:
+            print("  %s" % name)
+    if failed:
+        print("FAIL: %d document(s) could not be fetched; the manifest was left untouched"
+              % len(failed))
+        return 1
+    names = sorted(name for name in os.listdir(SCOPE) if name.endswith(".md"))
+    manifest = write_manifest(ref, entries, names)
+    print("sync @ %s: %d kept, %d added, %d drifted; corpus now %d document(s)"
+          % (ref[:12], kept, added, len(drifted), manifest["corpus"]["pinned_here"]))
+    return 0
 
 
 if __name__ == "__main__":

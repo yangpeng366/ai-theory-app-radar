@@ -2,6 +2,16 @@
 
 按时间倒序追加。每轮最少写：做了什么、证据、下一步。
 
+## 2026-12-15 · 上轮遗留推送 + 语料重钉到当前上游 + 锚点漂移体检
+
+- 补完上轮：12-08 的 commit `5ddca47` 已推 `origin/main`（该轮命令在 push 前被中断）；其 last-message 与飞书回写一并补上
+- 上游漂移实测（main = `0a7d702`，2026-12-12）：scope 文档原 248 份**逐字节未变**、新增 4 族（381-384）；8 个 Comparator 源**全部已变**
+- 重钉：`fetch-scope-docs.py --sync`（248 保留 + 4 新增 + 0 漂移），语料升 **252 份**，清单改钉 `0a7d702`
+- 普查重跑：共管**仍恰好 3 对**（107+379、109+379、130+379），新增四族与任何族都不共用语句键或稿件 ⇒ 当前上游仍无第四对
+- 新脚本 `check-anchor-drift.py`：14 条行号锚点在 `0a7d702` **仍指同一处声明**（`anchors: 14, drifted: 0`）
+- 证据：scope-census PASS (252 documents, 3 pairs, 11 keys, 4 manuscripts)；conclusion-index PASS；check-gap 12/12；pytest 66 passed；ruff 全过；encoding 340 files 0 problem
+- 边界：未改任何结论（锚点/结论/共管族一字未动）；语料钉版 `0a7d702` 与 Comparator 钉版 `3344da5` 分属两个 sha
+
 ## 2026-12-08 · 全库普查：共管恰好 3 对，没有第四对
 
 - 证据扩到全库：`repro/family379-gap/evidence/scope/` 现存上游 `openai/math` @ `3344da5` 的**全部 248 份** scope 文档（逐份核过字节数与 git blob sha1，248/248 吻合）

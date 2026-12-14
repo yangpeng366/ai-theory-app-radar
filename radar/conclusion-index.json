@@ -16,7 +16,9 @@
     "written_in": "docs/pipeline.md 2.1.1",
     "derivation": "repro/family379-gap/derive-conclusion-index.py",
     "corpus_census": "repro/family379-gap/data/corpus-overlap.json",
-    "corpus_reading": "全库 248 份 scope 文档（钉版 3344da5）普查：共管恰好 3 对，且全与族 379 有关；无第四对。",
+    "corpus_reading": "全库 252 份 scope 文档（钉版 0a7d702，2026-12-12）普查：共管恰好 3 对，且全与族 379 有关；无第四对。",
+    "corpus_pin": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+    "anchor_drift": "14 条锚点在上游 0a7d702 仍指同一处声明（repro/family379-gap/check-anchor-drift.py 实测）。",
     "gate": "tools/check_conclusion_index.py"
   },
   "entries": [
