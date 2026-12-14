@@ -2,15 +2,24 @@
 
 按时间倒序追加。每轮最少写：做了什么、证据、下一步。
 
+## 2026-12-15 第二轮 · Comparator 重钉到 0a7d702（内容零变化）+ 更正上轮一处假漂移
+
+- **更正**：上轮称「8 个 Comparator 源全部已变」是错的——探针拿上游 *git blob sha1* 比本地清单的 *sha256*，两种摘要不可能相等，故全判「已变」；实为 8/8 双摘要吻合、逐字节未变
+- 新增 `fetch-comparator.py --verify <sha>`：不写盘地比对本地与上游（sha256 对 sha256、blob sha1 对 blob sha1，并核对 API 公布的 blob sha1）
+- 重钉：8 份重取并重写清单，`ref_sha` 改钉 `0a7d702`，`content_changed_since_previous_pin` 为空 ⇒ 语料与 Comparator 现同钉于 `0a7d702`
+- 复算：`check-gap.py` 12/12 PASS（G1/G3/G4 在重钉后仍成立）；conclusion-index PASS；scope-census PASS (252 documents, 3 pairs, 11 keys, 4 manuscripts)
+- 记录更正：卡片 379 增附 G（并就地更正附 F 的错判）、progress 两份就地标注、AGENTS.md「实践与调试」增第 9 条「摘要要比同类」
+- 边界：未改任何结论（锚点/结论/共管族一字未动）；只动钉版与校验；仍只做陈述面
+
 ## 2026-12-15 · 上轮遗留推送 + 语料重钉到当前上游 + 锚点漂移体检
 
 - 补完上轮：12-08 的 commit `5ddca47` 已推 `origin/main`（该轮命令在 push 前被中断）；其 last-message 与飞书回写一并补上
-- 上游漂移实测（main = `0a7d702`，2026-12-12）：scope 文档原 248 份**逐字节未变**、新增 4 族（381-384）；8 个 Comparator 源**全部已变**
+- 上游漂移实测（main = `0a7d702`，2026-12-12）：scope 文档原 248 份**逐字节未变**、新增 4 族（381-384）；8 个 Comparator 源 ~~全部已变~~ **逐字节未变**（更正：探针拿 blob sha1 比 sha256 所致的假阳性，见 12-15 第二轮）
 - 重钉：`fetch-scope-docs.py --sync`（248 保留 + 4 新增 + 0 漂移），语料升 **252 份**，清单改钉 `0a7d702`
 - 普查重跑：共管**仍恰好 3 对**（107+379、109+379、130+379），新增四族与任何族都不共用语句键或稿件 ⇒ 当前上游仍无第四对
 - 新脚本 `check-anchor-drift.py`：14 条行号锚点在 `0a7d702` **仍指同一处声明**（`anchors: 14, drifted: 0`）
 - 证据：scope-census PASS (252 documents, 3 pairs, 11 keys, 4 manuscripts)；conclusion-index PASS；check-gap 12/12；pytest 66 passed；ruff 全过；encoding 340 files 0 problem
-- 边界：未改任何结论（锚点/结论/共管族一字未动）；语料钉版 `0a7d702` 与 Comparator 钉版 `3344da5` 分属两个 sha
+- 边界：未改任何结论（锚点/结论/共管族一字未动）；语料钉版 `0a7d702` 与 Comparator 钉版 `3344da5` ~~分属两个 sha~~（12-15 第二轮已把 Comparator 也重钉到 `0a7d702`，逐字节未变）
 
 ## 2026-12-08 · 全库普查：共管恰好 3 对，没有第四对
 

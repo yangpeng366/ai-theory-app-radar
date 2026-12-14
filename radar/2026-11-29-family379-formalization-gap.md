@@ -1,7 +1,7 @@
 # 族 379：形式化差距逐条表（14 条 Comparator 行 × 7 条自述缺口）
 
 日期：2026-11-29  
-来源：[openai/math](https://github.com/openai/math) `lean/docs/379.md` @ `3344da5`（2026-11-25）+ `lean/ComparatorChallenges/*.lean` 8 个文件实取  
+来源：[openai/math](https://github.com/openai/math) `lean/docs/379.md` @ `0a7d702`（2026-12-12）+ `lean/ComparatorChallenges/*.lean` 8 个文件实取（2026-12-15 重钉，内容零变化）  
 飞书行：`recvwuSTYb28w0`（AI理论→密码/物理/材料/网络应用雷达）  
 性质：**形式化差距（逐条量化）** + **一条先落的定量差距（门数下界）**  
 复跑脚本：[`repro/family379-gap/`](../repro/family379-gap/README.md)（离线，12 项检查，`G1..G12`）
@@ -19,7 +19,7 @@
 
 ## 二、取件与锚点：14 行全部落地
 
-8 个 `ComparatorChallenges/*.lean` 实取（字节与 sha256 见 `comparator/manifest.json`，`ref_sha=3344da5`），
+8 个 `ComparatorChallenges/*.lean` 实取（字节与 sha256 见 `comparator/manifest.json`，`ref_sha=0a7d702`；2026-12-15 重钉，逐字节未变），
 14 个锚点逐个解析到文件行列，并核对锚点区间内确实有该声明（`G3`）：
 
 | # | Comparator 行（截断） | 锚点 | 区间内实测声明 | 性质 |
@@ -170,7 +170,7 @@ theorem nonscalar_gates_at_least (F : Type*) [Field F] (n : ℕ) (hn : 2 ≤ n)
 3. G-01/G-02/G-04/G-05/G-07 的判定范围是**本轮取件的 8 个文件 + `lean/docs/379.md`**；上游其它模块若另有陈述，本轮看不到，故按「取件范围内未发现」记账。
 4. `3n²−o(n²)` 秩下界是**外部文献输入**，本卡只作对照，未复算其证明；4.4 的「n ≥ 82 才是新内容」依赖这条对照，不依赖它的正确性以外的任何本仓结论。
 5. 5.2 的蕴含是**陈述层面**的：前提是族 379 的陈述**成立**。本卡不判断 379 是否成立，也不判断 107 与 379 谁先发表。
-6. `ref_sha=3344da5` 是取件后读到的 `main` HEAD；取件按 `main` 解析，未用 sha 固定（`manifest.json` 的 `caveat` 已写明）。同次取到的 `CONTENTS.md` sha256 与 11-28 快照回执一致（`568e79e5…`）。
+6. 原取件按 `main` 解析、未用 sha 固定（`manifest.json` 的 `caveat` 已写明），当时读到的 HEAD 是 `3344da5`；2026-12-15 已按 sha `0a7d702` 重钉，**8 个文件逐字节未变**（`manifest.json` 的 `content_changed_since_previous_pin` 为空）。同次取到的 `CONTENTS.md` sha256 与 11-28 快照回执一致（`568e79e5…`）。
 
 ---
 
@@ -294,7 +294,7 @@ contents API 限 60 次/时取不动全库），并用 `core.autocrlf=false` 取
 | 对象 | 结果 |
 |---|---|
 | scope 文档 | 原 248 份**逐字节未变**（blob sha1 全同），**新增 4 份**：381 / 382 / 383 / 384 |
-| Comparator 源 | 上游现有 455 个，本卡用的 8 个**全部已变**（blob sha1 与钉版不同） |
+| Comparator 源 | 上游现有 455 个；本卡用的 8 个**逐字节未变**（**更正**：本表原写「全部已变」，那是假阳性——漂移探针拿上游的 *git blob sha1* 与本地清单的 *sha256* 相比，两种摘要本就不可能相等，于是 8 份全被判「已变」；实为 8/8 的 sha256 与 blob sha1 双对，零变化。见附 G） |
 | 结论 | 语料近乎仍现行；**行号锚点有漂移风险**，故须单独复核 |
 
 **二、重钉**：`fetch-scope-docs.py --sync --ref 0a7d702` —— 248 份保留（逐份核 blob sha1）、补取 4 份、**0 份漂移**，语料升到 **252 份**，清单改钉 `0a7d702`。
@@ -307,5 +307,27 @@ contents API 限 60 次/时取不动全库），并用 `core.autocrlf=false` 取
 `NearSquareRootMultiplication.lean#L130-L151` 误报为「不在钉版里」）。
 
 **四、边界**。本轮只动**语料与校验**，未改任何结论：本卡的 14 条锚点与 7 条结论一字未动。仍只做**陈述面**（未编译 Lean、未读 `paper.pdf`）。
-钉版语料与 Comparator 源现已分属两个 sha（语料 `0a7d702`、Comparator `3344da5`）：本卡所有 Lean 侧判断读的始终是仓内那份 Comparator 副本，故内部自洽；
-若要连 Comparator 也重钉，需重取 8 个文件并复算 `check-gap.py` 的 14 条锚点，属另一件事，本轮只做了漂移体检。
+（**更正**：本附表末原写「语料与 Comparator 分属两个 sha，若要重钉属另一件事」——2026-12-15 第二轮已把 Comparator 重钉到 `0a7d702`，见附 G。）
+
+## 附 G · Comparator 重钉到 `0a7d702`：内容零变化 + 一处假漂移的更正（2026-12-15 第二轮）
+
+附 F 留了一个尾巴：Comparator 源要不要重钉、锚点会不会漂。本轮把它做完，**并更正附 F 里的一处错判**。
+
+**一、更正：8 个 Comparator 源并未变**。附 F 写「全部已变」——**这是错的**。逐份复核（sha256 与 git blob sha1 双对）：
+
+| 文件 | 钉版 3344da5 | 当前上游 0a7d702 | 判定 |
+|---|---|---|---|
+| 8 个 `ComparatorChallenges/*.lean` | 7947/11929/4504/14660/5662/616/13003/2460 B | 同 | **逐字节相同，零变化** |
+
+**错因**：附 F 的漂移探针把上游 contents API 的 *git blob sha1* 与本地清单里的 *sha256* 相比——两种摘要本就不可能相等，8 份遂全被判「已变」。
+摘要须**同类相比**：sha256 对 sha256，blob sha1 对 blob sha1。已固化进 `fetch-comparator.py --verify`（两种摘要各比各的，并同时核对 API 公布的 blob sha1）。
+
+**二、重钉**：`fetch-comparator.py --ref 0a7d702` —— 8 份重取并重写清单，`ref_sha` 改钉 `0a7d702`、`fetched_at` 记本次时刻、
+`content_changed_since_previous_pin` 为**空**（即：这一钉与上一钉字节相同，只是把「取自哪一钉」记准了）。
+复算：`check-gap.py` **12/12 PASS**（G1 逐字句、G2/G3 的 14 条锚点、G4 清单字节与 sha256、G5 陈述面全在）；
+`check_conclusion_index.py` PASS（14 条锚点的声明名仍在原行区间上）；`check-anchor-drift.py` 仍 `drifted: 0`。
+
+**三、现状**：本卡的语料（252 份 scope 文档）与 Comparator 源（8 个）**同钉于 `0a7d702`（2026-12-12）**，且两者都经双摘要核对与上游一致；
+锚点与结论未动一字。
+
+**四、边界**：仍只做**陈述面**（未编译 Lean、未读 `paper.pdf`）；`--verify` 只验字节，不判断上游内容对错。

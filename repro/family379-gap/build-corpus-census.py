@@ -8,7 +8,7 @@ there other families that share a Comparator statement or a manuscript with
 family 379?**
 
 The census is derived from the pinned scope documents in
-`evidence/scope/` -- 248 files at `openai/math` @ 3344da5 -- with two keys:
+`evidence/scope/` -- 252 files at `openai/math` @ 0a7d702 -- with two keys:
 
   statement key    the Comparator challenge file *and* the line range, i.e. the
                    exact Lean statement a scope document points at;

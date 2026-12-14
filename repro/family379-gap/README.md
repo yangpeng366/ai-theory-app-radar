@@ -1,7 +1,7 @@
 # `family379-gap` — 族 379 形式化差距的逐条台账与可判红检查
 
 配的卡片：[`radar/2026-11-29-family379-formalization-gap.md`](../../radar/2026-11-29-family379-formalization-gap.md)。
-上游：`openai/math` @ `3344da5`（2026-11-25）的 `lean/docs/379.md` + `lean/ComparatorChallenges/` 8 个文件。
+上游：`openai/math` @ `0a7d702`（2026-12-12）的 `lean/docs/379.md` + `lean/ComparatorChallenges/` 8 个文件（两者同钉；`3344da5` 为上一钉，字节相同）。
 
 只做三件事：**逐字留档**（引文与锚点）、**算术复算**（门数界与 107/379 蕴含）、**判红**（12 项检查）。
 不编译 Lean、不读 `paper.pdf`、不判断任何定理真假。
@@ -99,7 +99,8 @@ CI 一行跑两个包（`pytest repro/family378-subexpsat repro/family379-gap`�
 | 文件 | 用途 |
 |---|---|
 | `fetch-scope-docs.py` | 按钉版 sha 取四族 scope 文档（`lean/docs/{107,109,130,379}.md`）并记 sha256；`--check` 离线复核 |
-| `evidence/scope/*.md` | 四族 scope 文档（钉版 `3344da5`，字节与 sha256 见 `evidence/scope/manifest.json`） |
+| `evidence/scope/*.md` | 上游全库 **252 份** scope 文档（钉版 `0a7d702`，字节与 sha256 见 `evidence/scope/manifest.json`） |
+| `fetch-comparator.py --verify <sha>` | 不写盘地把本地 8 份与上游比对（sha256 对 sha256、blob sha1 对 blob sha1） |
 | `derive-conclusion-index.py` | 离线派生共管结构：共用稿件、共用锚点（同一行号区间）、scope 文本 token 覆盖率 |
 | `../../radar/conclusion-index.json` | 结论级索引：族 → 结论 → 主张族 → 被蕴含族 → 判据 → 证据 → 边界 |
 | `../../tools/check_conclusion_index.py` | 索引门禁（离线，九项判据 + `--self-demo` 六种改坏全判红） |
@@ -162,3 +163,5 @@ anchors: 14, drifted: 0
   再重写清单；2026-12-15 实测：248 保留 + 4 新增 + 0 漂移。另 8 个 Comparator 源上游**全变**，故行号锚点另需 `check-anchor-drift.py` 体检。
 - **声明名可能带命名空间**：`theorem IntegerMultiplication.sub_nlogn_integer_multiplication` 的裸名是 `sub_nlogn_integer_multiplication`，
   比对时要同时索引限定名与裸名（与 `G3` 同约定），否则会误报「不在钉版里」。
+python repro/family379-gap/fetch-comparator.py --verify 0a7d702ba75db81ba09de7600adeefcd637588c1
+python repro/family379-gap/check-anchor-drift.py --ref 0a7d702   # 锚点是否漂移

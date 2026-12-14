@@ -2,7 +2,7 @@
 """Pin the upstream `lean/docs/*.md` scope documents of the openai/math corpus.
 
 Every family that carries a Lean formalization gets one scope document under
-`lean/docs/`.  At the pinned commit 3344da5 there are 248 of them, ~382 KB in
+`lean/docs/`.  At the pinned commit 0a7d702 there are 252 of them, ~390 KB in
 total -- small enough to keep the whole corpus in the repository, so the
 cross-family census can be re-derived **offline, with no network and no
 credentials**, from the clone alone.
@@ -50,9 +50,9 @@ MANIFEST = os.path.join(SCOPE, "manifest.json")
 API = "https://api.github.com/repos/openai/math"
 RAW = "https://raw.githubusercontent.com/openai/math/%s/lean/docs/%s"
 UPSTREAM = "ssh://git@ssh.github.com:443/openai/math.git"
-# openai/math commit the family-379 review set was taken from; the eight
-# Comparator sources in comparator/manifest.json carry the same ref_sha.
-PINNED_REF = "3344da59991ed94f9ba711217b29c1d760badfa6"
+# openai/math commit the corpus and the Comparator sources are pinned at; both
+# sets were verified against it with two digests each (sha256 and git blob sha1).
+PINNED_REF = "0a7d702ba75db81ba09de7600adeefcd637588c1"
 # The four families the conclusion ledger talks about.
 FOCUS = ("107.md", "109.md", "130.md", "379.md")
 USER_AGENT = "ai-theory-app-radar/family379-gap"

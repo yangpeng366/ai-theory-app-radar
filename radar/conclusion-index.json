@@ -3,8 +3,10 @@
   "schema_version": 1,
   "upstream": {
     "repo": "openai/math",
-    "ref_sha": "3344da59991ed94f9ba711217b29c1d760badfa6",
-    "ref_sha_date": "2026-11-25T00:18:47Z",
+    "ref_sha": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+    "ref_sha_date": "2026-12-12T17:28:30Z",
+    "previous_ref_sha": "3344da59991ed94f9ba711217b29c1d760badfa6",
+    "content_changed_since_previous_pin": [],
     "scope_docs": "repro/family379-gap/evidence/scope",
     "comparator_sources": "repro/family379-gap/comparator"
   },

@@ -6,7 +6,7 @@ was written for one pair (family 107 / family 379) and then generalised by hand.
 This script does the generalisation mechanically, from pinned evidence only:
 
   * `evidence/scope/<family>.md` -- the upstream scope documents, pinned at
-    commit 3344da5 by fetch-scope-docs.py;
+    commit 0a7d702 by fetch-scope-docs.py;
   * `comparator/<file>.lean`      -- the Comparator challenge sources, pinned by
     fetch-comparator.py.
 

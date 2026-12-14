@@ -3,7 +3,7 @@
 
 The conclusion ledger cites statements by *file and line range*
 (`MatrixExponent.lean#L106-L107`).  Those line ranges were read from the
-Comparator sources pinned at commit 3344da5.  Upstream keeps editing those
+Comparator sources pinned at commit 0a7d702.  Upstream keeps editing those
 files, so a line range that is correct today may point somewhere else next
 week -- and a ledger that quietly points elsewhere is worse than no ledger.
 

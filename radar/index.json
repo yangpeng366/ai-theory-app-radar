@@ -377,7 +377,7 @@
       "topic": "eighth"
     },
     {
-      "bytes": 27424,
+      "bytes": 29652,
       "date": "2026-11-29",
       "docs": [
         "docs/pipeline.md"
@@ -393,7 +393,7 @@
         "复跑脚本": "[`repro/family379-gap/`](../repro/family379-gap/README.md)（离线，12 项检查，`G1..G12`）",
         "性质": "**形式化差距（逐条量化）** + **一条先落的定量差距（门数下界）**",
         "日期": "2026-11-29",
-        "来源": "[openai/math](https://github.com/openai/math) `lean/docs/379.md` @ `3344da5`（2026-11-25）+ `lean/ComparatorChallenges/*.lean` 8 个文件实取",
+        "来源": "[openai/math](https://github.com/openai/math) `lean/docs/379.md` @ `0a7d702`（2026-12-12）+ `lean/ComparatorChallenges/*.lean` 8 个文件实取（2026-12-15 重钉，内容零变化）",
         "飞书行": "`recvwuSTYb28w0`（AI理论→密码/物理/材料/网络应用雷达）"
       },
       "path": "radar/2026-11-29-family379-formalization-gap.md",
@@ -409,7 +409,7 @@
         "repro/family379-gap/fetch-scope-docs.py",
         "repro/family379-gap/find-claim.py"
       ],
-      "sha256": "e52789742b2b74ffac5386000302a4a0949df83cdc02b45e4ed033e8ef7dc41f",
+      "sha256": "fbbef645d790fa9041b94de4a2f2de0c1960b641ea92d2cbed6913fa76611c98",
       "slug": "formalization-gap",
       "tags": [
         "formalization-gap"
